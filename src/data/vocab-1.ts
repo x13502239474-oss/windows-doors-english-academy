@@ -3,7 +3,6 @@ import type { Vocabulary } from '../types';
 export const vocab1: Vocabulary[] = [
   {
     en: 'Door',
-    ipaUk: '/dɔː(r)/',
     ipaUs: '/dɔːr/',
     pos: 'n.',
     cn: '门',
@@ -17,7 +16,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Window',
-    ipaUk: '/ˈwɪndəʊ/',
     ipaUs: '/ˈwɪndoʊ/',
     pos: 'n.',
     cn: '窗；窗户',
@@ -31,7 +29,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Window Frame',
-    ipaUk: '/ˈwɪndəʊ freɪm/',
     ipaUs: '',
     pos: 'phrase',
     cn: '窗框',
@@ -45,7 +42,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Door Frame',
-    ipaUk: '/ˈdɔː(r) freɪm/',
     ipaUs: '',
     pos: 'phrase',
     cn: '门框',
@@ -59,7 +55,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Window Sash',
-    ipaUk: '/ˈwɪndəʊ sæʃ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '窗扇',
@@ -73,7 +68,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Door Leaf',
-    ipaUk: '/ˈdɔː(r) liːf/',
     ipaUs: '',
     pos: 'phrase',
     cn: '门扇',
@@ -87,7 +81,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sliding Window',
-    ipaUk: '/ˈslaɪdɪŋ ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '推拉窗',
@@ -101,7 +94,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Casement Window',
-    ipaUk: '/ˈkeɪsmənt ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '平开窗',
@@ -115,7 +107,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Tilt and Turn Window',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '内开内倒窗',
@@ -129,7 +120,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Awning Window',
-    ipaUk: '/ˈɔːnɪŋ ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '上悬窗',
@@ -143,7 +133,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Fixed Window',
-    ipaUk: '/ˈfɪksd ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '固定窗',
@@ -157,7 +146,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Bay Window',
-    ipaUk: '/beɪ ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '凸窗；飘窗',
@@ -171,7 +159,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Skylight',
-    ipaUk: '/ˈskaɪlaɪt/',
     ipaUs: '/ˈskaɪlaɪt/',
     pos: 'n.',
     cn: '天窗',
@@ -185,7 +172,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sliding Door',
-    ipaUk: '/ˈslaɪdɪŋ dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '推拉门',
@@ -199,7 +185,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Folding Door',
-    ipaUk: '/ˈfəʊldɪŋ dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '折叠门',
@@ -213,7 +198,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'French Door',
-    ipaUk: '/frentʃ dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '法式门',
@@ -227,7 +211,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Entrance Door',
-    ipaUk: '/ˈentrəns dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '入户门；入口门',
@@ -241,7 +224,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Curtain Wall',
-    ipaUk: '/ˈkɜːtn wɔːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '幕墙',
@@ -255,7 +237,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Louver',
-    ipaUk: '/ˈluːvə(r)/',
     ipaUs: '/ˈluːvər/',
     pos: 'n.',
     cn: '百叶；百叶窗',
@@ -269,7 +250,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Shutter',
-    ipaUk: '/ˈʃʌtə(r)/',
     ipaUs: '/ˈʃʌtər/',
     pos: 'n.',
     cn: '卷帘；百叶窗板',
@@ -283,7 +263,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Bi-fold Door',
-    ipaUk: '/ˌbaɪ ˈfəʊld dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '对折门；双折门',
@@ -297,7 +276,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Pivot Door',
-    ipaUk: '/ˈpɪvət dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '地弹簧门；转轴门',
@@ -311,7 +289,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Lift and Slide Door',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '提升推拉门',
@@ -325,7 +302,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Hopper Window',
-    ipaUk: '/ˈhɒpə ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '下悬窗',
@@ -339,7 +315,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Projection Window',
-    ipaUk: '/prəˈdʒekʃn ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '外撑窗',
@@ -353,7 +328,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Pivot Window',
-    ipaUk: '/ˈpɪvət ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '中悬窗；转轴窗',
@@ -367,7 +341,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Tilt Window',
-    ipaUk: '/tɪlt ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '内倒窗',
@@ -381,7 +354,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sliding Folding Door',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '推拉折叠门',
@@ -395,7 +367,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Bi-parting Door',
-    ipaUk: '/ˌbaɪ ˈpɑːtɪŋ dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '对开滑动门',
@@ -409,7 +380,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Revolving Door',
-    ipaUk: '/rɪˈvɒlvɪŋ dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '旋转门',
@@ -423,7 +393,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Interior Door',
-    ipaUk: '/ɪnˈtɪəriə dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '室内门',
@@ -437,7 +406,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Exterior Door',
-    ipaUk: '/ɪkˈstɪəriə dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '外门',
@@ -451,7 +419,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Storm Door',
-    ipaUk: '/stɔːm dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '防风门；风暴门',
@@ -465,7 +432,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Screen Door',
-    ipaUk: '/skriːn dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '纱门',
@@ -479,7 +445,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sidelight',
-    ipaUk: '/ˈsaɪdlaɪt/',
     ipaUs: '/ˈsaɪdlaɪt/',
     pos: 'n.',
     cn: '侧亮窗；边窗',
@@ -493,7 +458,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Transom',
-    ipaUk: '/ˈtrænsəm/',
     ipaUs: '/ˈtrænsəm/',
     pos: 'n.',
     cn: '亮窗；横楣',
@@ -507,7 +471,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Fanlight',
-    ipaUk: '/ˈfænlaɪt/',
     ipaUs: '/ˈfænlaɪt/',
     pos: 'n.',
     cn: '扇形亮窗',
@@ -521,7 +484,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Picture Window',
-    ipaUk: '/ˈpɪktʃə ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '大固定窗；观景窗',
@@ -535,7 +497,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Corner Window',
-    ipaUk: '/ˈkɔːnə ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '转角窗',
@@ -549,7 +510,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Oriel Window',
-    ipaUk: '/ˈɔːriəl ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '凸肚窗',
@@ -563,7 +523,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Roof Window',
-    ipaUk: '/rəʊf ˈwɪndəʊ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '屋顶窗',
@@ -577,7 +536,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Glass Door',
-    ipaUk: '/ɡlɑːs dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃门',
@@ -591,7 +549,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Balcony Door',
-    ipaUk: '/ˈbælkəni dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '阳台门',
@@ -605,7 +562,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Patio Door',
-    ipaUk: '/ˈpætiəʊ dɔː(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '露台门',
@@ -619,7 +575,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Window Wall',
-    ipaUk: '/ˈwɪndəʊ wɔːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '窗墙',
@@ -633,7 +588,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Storefront',
-    ipaUk: '/ˈstɔːfrʌnt/',
     ipaUs: '/ˈstɔːrfrʌnt/',
     pos: 'n.',
     cn: '店铺橱窗；店面',
@@ -647,7 +601,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Door Set',
-    ipaUk: '/dɔː set/',
     ipaUs: '',
     pos: 'phrase',
     cn: '整套门；门套组合',
@@ -661,7 +614,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Window Set',
-    ipaUk: '/ˈwɪndəʊ set/',
     ipaUs: '',
     pos: 'phrase',
     cn: '整套窗；窗套组合',
@@ -675,7 +627,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Openable Sash',
-    ipaUk: '/ˈəʊpənəbl sæʃ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '可开启扇',
@@ -689,7 +640,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Fixed Sash',
-    ipaUk: '/fɪksd sæʃ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '固定扇',
@@ -704,7 +654,6 @@ export const vocab1: Vocabulary[] = [
 
   {
     en: 'Aluminum Profile',
-    ipaUk: '/əˈluːmɪnəm ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '铝型材',
@@ -718,7 +667,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Aluminum Alloy',
-    ipaUk: '/əˈluːmɪnəm ˈælɔɪ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '铝合金',
@@ -732,7 +680,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Thermal Break Profile',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '断桥铝型材；隔热型材',
@@ -746,7 +693,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'PVC Profile',
-    ipaUk: '/ˌpiː viː ˈsiː ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: 'PVC型材；塑钢型材',
@@ -760,7 +706,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'UPVC Profile',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: 'UPVC型材；未增塑PVC型材',
@@ -774,7 +719,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Steel Profile',
-    ipaUk: '/stiːl ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '钢型材',
@@ -788,7 +732,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Stainless Steel',
-    ipaUk: '/ˌsteɪnləs ˈstiːl/',
     ipaUs: '/ˌsteɪnləs ˈstiːl/',
     pos: 'phrase',
     cn: '不锈钢',
@@ -802,7 +745,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Polyamide',
-    ipaUk: '/ˌpɒliˈæmɪdaɪd/',
     ipaUs: '/ˌpɑːliˈæmɪdaɪd/',
     pos: 'n.',
     cn: '聚酰胺；尼龙',
@@ -816,7 +758,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Glass Fiber',
-    ipaUk: '/ɡlɑːs ˈfaɪbə(r)/',
     ipaUs: '',
     pos: 'n.',
     cn: '玻璃纤维',
@@ -830,7 +771,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Reinforced Profile',
-    ipaUk: '/rɪnˈfɔːst ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '加强型材；加钢衬型材',
@@ -844,7 +784,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Extruded Profile',
-    ipaUk: '/ɪkˈstruːdɪd ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '挤压型材',
@@ -858,7 +797,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Surface Finish',
-    ipaUk: '/ˈsɜːfɪs ˈfɪnɪʃ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '表面处理；表面饰面',
@@ -872,7 +810,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Anodized Aluminum',
-    ipaUk: '/ˈænədaɪzd əˈluːmɪnəm/',
     ipaUs: '',
     pos: 'phrase',
     cn: '阳极氧化铝',
@@ -886,7 +823,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Powder Coating',
-    ipaUk: '/ˈpaʊdə ˈkəʊtɪŋ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '粉末喷涂',
@@ -900,7 +836,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Wood Grain Finish',
-    ipaUk: '/wʊd ɡreɪn ˈfɪnɪʃ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '木纹饰面',
@@ -914,7 +849,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Profile Chamber',
-    ipaUk: '/ˈprəʊfaɪl ˈtʃeɪmbə(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '型材腔室',
@@ -928,7 +862,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Wall Thickness',
-    ipaUk: '/wɔːl ˈθɪknəs/',
     ipaUs: '',
     pos: 'phrase',
     cn: '壁厚',
@@ -942,7 +875,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Aluminum Extrusion',
-    ipaUk: '/əˈluːmɪnəm ɪkˈstruːʒn/',
     ipaUs: '',
     pos: 'phrase',
     cn: '铝挤压；铝型材挤压',
@@ -956,7 +888,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Aluminum Billet',
-    ipaUk: '/əˈluːmɪnəm ˈbɪlɪt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '铝棒；铝坯料',
@@ -970,7 +901,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Thermal Break Strip',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '隔热条',
@@ -984,7 +914,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Polyamide Strip',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '聚酰胺隔热条',
@@ -998,7 +927,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Composite Profile',
-    ipaUk: '/ˈkɒmpəzɪt ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '复合型材',
@@ -1012,7 +940,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Aluminum-Clad Wood Profile',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '铝包木型材',
@@ -1026,7 +953,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Timber Profile',
-    ipaUk: '/ˈtɪmbə ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '木型材',
@@ -1040,7 +966,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Fiberglass Profile',
-    ipaUk: '/ˈfaɪbəɡlɑːs ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃钢型材；玻纤型材',
@@ -1054,7 +979,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Vinyl Profile',
-    ipaUk: '/ˈvɪnɪl ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '乙烯基型材；PVC型材',
@@ -1068,7 +992,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: '6063 Aluminum Alloy',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '6063铝合金',
@@ -1082,7 +1005,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Mill Finish',
-    ipaUk: '/mɪl ˈfɪnɪʃ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '原色；轧制表面',
@@ -1096,7 +1018,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Polyester Coating',
-    ipaUk: '/ˌpɒliˈestə ˈkəʊtɪŋ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '聚酯涂层',
@@ -1110,7 +1031,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'PVDF Coating',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '氟碳涂层；PVDF涂层',
@@ -1124,7 +1044,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Wood Effect Finish',
-    ipaUk: '/wʊd ɪˈfekt ˈfɪnɪʃ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '木纹效果饰面',
@@ -1138,7 +1057,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Lamination Film',
-    ipaUk: '/ˌlæmɪˈneɪʃn fɪlm/',
     ipaUs: '',
     pos: 'phrase',
     cn: '覆膜；贴膜',
@@ -1152,7 +1070,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Heat Transfer Printing',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '热转印',
@@ -1166,7 +1083,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Multi-Chamber Profile',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '多腔型材',
@@ -1180,7 +1096,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Foam-Filled Profile',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '发泡填充型材',
@@ -1194,7 +1109,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Hollow Profile',
-    ipaUk: '/ˈhɒləʊ ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '空心型材',
@@ -1208,7 +1122,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Solid Profile',
-    ipaUk: '/ˈsɒlɪd ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '实心型材',
@@ -1222,7 +1135,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Main Profile',
-    ipaUk: '/meɪn ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '主型材',
@@ -1236,7 +1148,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Auxiliary Profile',
-    ipaUk: '/ɔːˈzɪliəri ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '辅助型材',
@@ -1250,7 +1161,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Cover Profile',
-    ipaUk: '/ˈkʌvə ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '扣盖；盖板型材',
@@ -1264,7 +1174,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Mullion Profile',
-    ipaUk: '/ˈmʌliən ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '立柱型材；竖梃',
@@ -1278,7 +1187,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Transom Profile',
-    ipaUk: '/ˈtrænsəm ˈprəʊfaɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '横梁型材；横档',
@@ -1292,7 +1200,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Profile Cross Section',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '型材截面',
@@ -1306,7 +1213,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Extrusion Die',
-    ipaUk: '/ɪkˈstruːʒn daɪ/',
     ipaUs: '',
     pos: 'phrase',
     cn: '挤压模具',
@@ -1320,7 +1226,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Surface Pretreatment',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '表面前处理',
@@ -1335,7 +1240,6 @@ export const vocab1: Vocabulary[] = [
 
   {
     en: 'Gasket',
-    ipaUk: '/ˈɡæskɪt/',
     ipaUs: '/ˈɡæskɪt/',
     pos: 'n.',
     cn: '密封垫；胶条',
@@ -1349,7 +1253,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Rubber Gasket',
-    ipaUk: '/ˈrʌbə ˈɡæskɪt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '橡胶密封条；橡胶垫',
@@ -1363,7 +1266,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'EPDM Gasket',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: 'EPDM胶条；三元乙丙胶条',
@@ -1377,7 +1279,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Weatherstrip',
-    ipaUk: '/ˈweðəstrɪp/',
     ipaUs: '/ˈweðərstrɪp/',
     pos: 'n.',
     cn: '密封条；防风条',
@@ -1391,7 +1292,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Weatherstripping',
-    ipaUk: '/ˈweðəstrɪpɪŋ/',
     ipaUs: '',
     pos: 'n.',
     cn: '密封条系统；防风密封',
@@ -1405,7 +1305,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Brush Seal',
-    ipaUk: '/brʌʃ siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '毛条；刷式密封',
@@ -1419,7 +1318,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Wool Pile',
-    ipaUk: '/wʊl paɪl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '羊毛条；毛条',
@@ -1433,7 +1331,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sealing Strip',
-    ipaUk: '/ˈsiːlɪŋ strɪp/',
     ipaUs: '',
     pos: 'phrase',
     cn: '密封条',
@@ -1447,7 +1344,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Glazing Gasket',
-    ipaUk: '/ˈɡleɪzɪŋ ˈɡæskɪt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃胶条',
@@ -1461,7 +1357,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Foam Tape',
-    ipaUk: '/fəʊm teɪp/',
     ipaUs: '',
     pos: 'phrase',
     cn: '泡棉胶带；海绵胶带',
@@ -1475,7 +1370,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Foam Seal',
-    ipaUk: '/fəʊm siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '泡棉密封；泡沫密封件',
@@ -1489,7 +1383,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Silicone Sealant',
-    ipaUk: '/ˈsɪlɪkən ˈsiːlənt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '硅酮密封胶；玻璃胶',
@@ -1503,7 +1396,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Polyurethane Sealant',
-    ipaUk: '/ˌpɒliˈjʊərɪθiːn ˈsiːlənt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '聚氨酯密封胶',
@@ -1517,7 +1409,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Butyl Tape',
-    ipaUk: '/ˈbjuːtɪl teɪp/',
     ipaUs: '',
     pos: 'phrase',
     cn: '丁基胶带',
@@ -1531,7 +1422,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Adhesive',
-    ipaUk: '/ədˈhiːsɪv/',
     ipaUs: '/ədˈhiːsɪv/',
     pos: 'n.',
     cn: '胶粘剂；粘合剂',
@@ -1545,7 +1435,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sealant',
-    ipaUk: '/ˈsiːlənt/',
     ipaUs: '/ˈsiːlənt/',
     pos: 'n.',
     cn: '密封胶',
@@ -1559,7 +1448,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Compression Seal',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '压缩式密封',
@@ -1573,7 +1461,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Perimeter Seal',
-    ipaUk: '/pəˈrɪmɪtə siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '周边密封；周圈密封',
@@ -1587,7 +1474,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Co-extruded Gasket',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '共挤胶条',
@@ -1601,7 +1487,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Fin Seal',
-    ipaUk: '/fɪn siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '鳍片密封；翼片密封',
@@ -1615,7 +1500,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Bulb Seal',
-    ipaUk: '/bʌlb siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '泡形密封条；球头胶条',
@@ -1629,7 +1513,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sponge Rubber',
-    ipaUk: '/ˈspʌndʒ ˈrʌbə(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '海绵橡胶',
@@ -1643,7 +1526,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Closed-cell Foam',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '闭孔泡棉',
@@ -1657,7 +1539,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'EPDM',
-    ipaUk: '/ˈiːpdɪm/',
     ipaUs: '/ˈiːpdɪm/',
     pos: 'abbr.',
     cn: '三元乙丙橡胶',
@@ -1671,7 +1552,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'TPE',
-    ipaUk: '/ˌtiː piː ˈiː/',
     ipaUs: '/ˌtiː piː ˈiː/',
     pos: 'abbr.',
     cn: '热塑性弹性体',
@@ -1685,7 +1565,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'TPV',
-    ipaUk: '/ˌtiː piː ˈviː/',
     ipaUs: '/ˌtiː piː ˈviː/',
     pos: 'abbr.',
     cn: '热塑性硫化橡胶',
@@ -1699,7 +1578,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Neoprene Rubber',
-    ipaUk: '/ˈniːəpriːn ˈrʌbə(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '氯丁橡胶',
@@ -1713,7 +1591,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Lip Seal',
-    ipaUk: '/lɪp siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '唇形密封；唇边密封',
@@ -1727,7 +1604,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Center Seal',
-    ipaUk: '/ˈsentə siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '中缝密封',
@@ -1741,7 +1617,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Double Seal',
-    ipaUk: '/ˈdʌbl siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '双道密封',
@@ -1755,7 +1630,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Triple Seal',
-    ipaUk: '/ˈtrɪpl siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '三道密封',
@@ -1769,7 +1643,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Corner Gasket',
-    ipaUk: '/ˈkɔːnə ˈɡæskɪt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '转角胶条；角部胶条',
@@ -1783,7 +1656,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sealant Joint',
-    ipaUk: '/ˈsiːlənt dʒɔɪnt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '密封胶接缝',
@@ -1797,7 +1669,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Joint Sealant',
-    ipaUk: '/dʒɔɪnt ˈsiːlənt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '接缝密封胶',
@@ -1811,7 +1682,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Glazing Seal',
-    ipaUk: '/ˈɡleɪzɪŋ siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃密封',
@@ -1825,7 +1695,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Frame Seal',
-    ipaUk: '/freɪm siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '框密封',
@@ -1839,7 +1708,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sash Seal',
-    ipaUk: '/sæʃ siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '扇密封',
@@ -1853,7 +1721,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Self-Adhesive Weatherstrip',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '自粘密封条',
@@ -1867,7 +1734,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Acrylic Sealant',
-    ipaUk: '/əˈkrɪlɪk ˈsiːlənt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '丙烯酸密封胶',
@@ -1881,7 +1747,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Polysulfide Sealant',
-    ipaUk: '/ˌpɒliˈsʌlfaɪd ˈsiːlənt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '聚硫密封胶',
@@ -1895,7 +1760,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sealant Primer',
-    ipaUk: '/ˈsiːlənt ˈpraɪmə(r)/',
     ipaUs: '',
     pos: 'phrase',
     cn: '密封胶底涂剂',
@@ -1909,7 +1773,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Foam Sealant',
-    ipaUk: '/fəʊm ˈsiːlənt/',
     ipaUs: '',
     pos: 'phrase',
     cn: '发泡密封胶；泡沫填缝剂',
@@ -1923,7 +1786,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Seal Compression',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '密封压缩量',
@@ -1937,7 +1799,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Air Seal',
-    ipaUk: '/eə siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '气密密封',
@@ -1951,7 +1812,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Water Seal',
-    ipaUk: '/ˈwɔːtə siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '水密密封',
@@ -1965,7 +1825,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Drainage Seal',
-    ipaUk: '/ˈdreɪnɪdʒ siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '排水密封',
@@ -1979,7 +1838,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Shore A Hardness',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '邵氏A硬度',
@@ -1993,7 +1851,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Rubber Seal',
-    ipaUk: '/ˈrʌbə siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '橡胶密封件',
@@ -2007,7 +1864,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Weatherproof Seal',
-    ipaUk: '/ˈweðəpruːf siːl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '防风雨密封',
@@ -2021,7 +1877,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Sealing System',
-    ipaUk: '/ˈsiːlɪŋ ˈsɪstəm/',
     ipaUs: '',
     pos: 'phrase',
     cn: '密封系统',
@@ -2035,7 +1890,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Gasket Groove',
-    ipaUk: '/ˈɡæskɪt ɡruːv/',
     ipaUs: '',
     pos: 'phrase',
     cn: '胶条槽口',
@@ -2049,7 +1903,6 @@ export const vocab1: Vocabulary[] = [
   },
   {
     en: 'Glazing Channel',
-    ipaUk: '/ˈɡleɪzɪŋ ˈtʃænl/',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃安装槽',

@@ -16,13 +16,14 @@ const dupes = keys.filter((k, i) => keys.indexOf(k) !== i);
 if (dupes.length) issues.push(`重复词头: ${Array.from(new Set(dupes)).join(', ')}`);
 
 const required = ['pos', 'cn', 'enDef', 'context', 'example', 'exampleCn'] as const;
+let missingUs = 0;
 for (const w of raw) {
-  if (w.ipaUk === undefined) issues.push(`${w.en}: 缺少 ipaUk 字段`);
   for (const f of required) if (!String(w[f] ?? '').trim()) issues.push(`${w.en}: 缺少 ${f}`);
   if (!CATEGORIES.some((c) => c.key === w.category)) issues.push(`${w.en}: 分类无效 ${w.category}`);
   if (!['beginner', 'intermediate', 'advanced'].includes(w.difficulty)) issues.push(`${w.en}: 难度无效`);
   for (const r of w.related) if (!findWord(r)) issues.push(`${w.en}: 关联词未找到 ${r}`);
 }
+for (const w of vocabulary) if (!String(w.ipaUs ?? '').trim()) missingUs += 1;
 
 const byCat: Record<string, number> = {};
 const byLevel: Record<string, number> = {};
@@ -45,6 +46,9 @@ for (const s of businessScenarios) {
 }
 
 console.log('VOCAB TOTAL:', vocabulary.length);
+console.log('MISSING US IPA:', missingUs);
+const sorted = vocabulary.every((w, i, arr) => i === 0 || arr[i - 1].en.localeCompare(w.en, 'en', { sensitivity: 'base' }) <= 0);
+console.log('A-Z SORTED:', sorted);
 console.log('BY CATEGORY:', JSON.stringify(byCat));
 console.log('BY LEVEL:', JSON.stringify(byLevel));
 console.log('KNOWLEDGE:', knowledgeArticles.length, 'articles,', knowledgeArticles.reduce((n, a) => n + a.sections.length, 0), 'sections');

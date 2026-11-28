@@ -5,24 +5,24 @@ import { useUserStore } from '../store/UserStore';
 import { DIFFICULTY_EN, DIFFICULTY_LABEL } from '../data/categories';
 import type { Difficulty } from '../types';
 
-export function SpeakButton({ text, lang = 'en-GB', label = 'Play pronunciation', compact = false }: {
-  text: string; lang?: 'en-GB' | 'en-US'; label?: string; compact?: boolean;
+export function SpeakButton({ text, label = '播放美式发音', compact = false }: {
+  text: string; label?: string; compact?: boolean;
 }) {
   const { data } = useUserStore();
   const { speak, error, speaking } = useSpeech(data.voiceURI);
   return (
-    <span className="inline-flex flex-col align-middle">
+    <span className="relative inline-flex flex-col align-middle">
       <button
         type="button"
-        onClick={(e) => { e.stopPropagation(); e.preventDefault(); speak(text, lang); }}
-        className={`inline-flex items-center justify-center gap-2 border border-line bg-white text-blueprint transition hover:border-blueprint hover:bg-blueprintlight ${compact ? 'h-9 w-9 min-w-9' : 'h-10 px-3 min-w-10'}`}
-        title={label}
-        aria-label={label}
+        onClick={(e) => { e.stopPropagation(); e.preventDefault(); speak(text); }}
+        className={`inline-flex items-center justify-center gap-2 border border-line bg-white text-blueprint transition hover:border-blueprint hover:bg-blueprintlight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blueprint ${compact ? 'h-11 w-11 min-w-11 md:h-9 md:w-9 md:min-w-9' : 'h-11 min-w-11 px-3'}`}
+        title={error || label}
+        aria-label={error || label}
       >
         {error ? <VolumeX size={16} /> : <Volume2 size={16} className={speaking ? 'animate-pulse' : ''} />}
-        {!compact && <span className="text-[11px] font-semibold tracking-wide">{lang === 'en-GB' ? 'UK' : 'US'}</span>}
+        {!compact && <span className="text-[10px] font-semibold tracking-[0.16em]">US</span>}
       </button>
-      {error && <span className="absolute z-20 mt-11 w-56 bg-ink px-2 py-1 text-[10px] text-white shadow-lg">{error}</span>}
+      {error && <span role="status" className="absolute left-0 top-full z-30 mt-1 w-56 border border-[#d8b9b3] bg-[#fdf6f4] px-2 py-1.5 text-[10px] leading-4 text-[#8b4031] shadow-sm">{error}</span>}
     </span>
   );
 }
@@ -40,10 +40,10 @@ export function SectionHeading({ index, en, cn, action }: {
   index?: string; en: string; cn?: string; action?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex items-end justify-between gap-4 border-b border-line pb-3">
-      <div className="flex items-baseline gap-3">
-        {index && <span className="label-mono text-blueprint">{index}</span>}
-        <h2 className="font-editorial text-2xl font-semibold tracking-tight md:text-[28px]">{en}</h2>
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-3">
+      <div className="flex min-w-0 items-baseline gap-3">
+        {index && <span className="label-mono shrink-0 text-ochre">{index}</span>}
+        <h2 className="min-w-0 font-editorial text-[26px] font-semibold leading-tight tracking-tight md:text-[30px]">{en}</h2>
         {cn && <span className="hidden text-sm text-muted sm:inline">/ {cn}</span>}
       </div>
       {action}
@@ -51,15 +51,18 @@ export function SectionHeading({ index, en, cn, action }: {
   );
 }
 
-export function PageIntro({ kicker, title, cn, description, right }: {
-  kicker: string; title: string; cn?: string; description?: string; right?: ReactNode;
+export function PageIntro({ kicker, title, cn, description, right, compact = false }: {
+  kicker: string; title: string; cn?: string; description?: string; right?: ReactNode; compact?: boolean;
 }) {
   return (
-    <div className="border-b border-line bg-white">
-      <div className="mx-auto flex max-w-[1320px] flex-col gap-5 px-5 py-10 md:flex-row md:items-end md:justify-between md:px-10 md:py-14">
-        <div>
-          <div className="label-mono mb-3 text-blueprint">{kicker}</div>
-          <h1 className="font-editorial text-[34px] leading-[1.08] tracking-tight md:text-[52px]">{title}</h1>
+    <div className="page-intro">
+      <div className={`relative mx-auto flex max-w-[1320px] flex-col gap-5 px-5 sm:px-6 md:flex-row md:items-end md:justify-between md:px-10 ${compact ? 'py-7 md:py-9' : 'py-10 md:py-14'}`}>
+        <div className="min-w-0">
+          <div className="mb-3 flex items-center gap-3">
+            <span className="h-px w-8 bg-ochre" />
+            <div className="label-mono text-ochre">{kicker}</div>
+          </div>
+          <h1 className={`font-editorial leading-[1.06] tracking-[-0.02em] ${compact ? 'text-[30px] sm:text-[36px] md:text-[44px]' : 'text-[34px] sm:text-[42px] md:text-[56px]'}`}>{title}</h1>
           {cn && <p className="mt-2 text-base text-slateink md:text-lg">{cn}</p>}
           {description && <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">{description}</p>}
         </div>
@@ -73,10 +76,10 @@ export function StatCell({ value, label, note, accent = false }: {
   value: string | number; label: string; note?: string; accent?: boolean;
 }) {
   return (
-    <div className="border-l border-line pl-4">
-      <div className={`editorial-num text-[32px] leading-none md:text-[40px] ${accent ? 'text-blueprint' : 'text-ink'}`}>{value}</div>
+    <div className="min-w-0 border-l border-line pl-4">
+      <div className={`editorial-num text-[32px] leading-none md:text-[42px] ${accent ? 'text-blueprint' : 'text-ink'}`}>{value}</div>
       <div className="mt-2 text-xs font-semibold tracking-wide text-slateink">{label}</div>
-      {note && <div className="mt-1 text-[11px] text-muted">{note}</div>}
+      {note && <div className="mt-1 text-[10px] uppercase tracking-[0.12em] text-muted">{note}</div>}
     </div>
   );
 }
@@ -101,8 +104,8 @@ export function RingProgress({ value, max, size = 108, label }: {
   return (
     <div className="relative inline-flex flex-col items-center" style={{ width: size }}>
       <svg viewBox="0 0 100 100" style={{ width: size, height: size }} aria-hidden="true">
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#e3e1db" strokeWidth="6" />
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#1B4B7A" strokeWidth="6"
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#e3ded4" strokeWidth="6" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#173B5C" strokeWidth="6"
           strokeLinecap="butt" strokeDasharray={c} strokeDashoffset={c * (1 - pct)}
           transform="rotate(-90 50 50)" className="transition-all duration-700" />
       </svg>

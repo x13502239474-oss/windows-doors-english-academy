@@ -4,7 +4,6 @@ export const vocab4: Vocabulary[] = [
   // ------------------------------ business ------------------------------
   {
     en: 'Inquiry',
-    ipaUk: '/ɪnˈkwaɪəri/',
     ipaUs: '/ˈɪnkwaɪri/',
     pos: 'n.',
     cn: '询盘；询价',
@@ -18,7 +17,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Quotation',
-    ipaUk: '/kwəʊˈteɪʃn/',
     ipaUs: '/kwoʊˈteɪʃn/',
     pos: 'n.',
     cn: '报价；报价单',
@@ -32,7 +30,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Supplier',
-    ipaUk: '/səˈplaɪə(r)/',
     ipaUs: '/səˈplaɪər/',
     pos: 'n.',
     cn: '供应商',
@@ -46,7 +43,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Manufacturer',
-    ipaUk: '/ˌmænjuˈfæktʃərə(r)/',
     ipaUs: '/ˌmænjuˈfæktʃərər/',
     pos: 'n.',
     cn: '制造商；生产厂家',
@@ -60,7 +56,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Distributor',
-    ipaUk: '/dɪˈstrɪbjətə(r)/',
     ipaUs: '/dɪˈstrɪbjətər/',
     pos: 'n.',
     cn: '经销商；分销商',
@@ -74,7 +69,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Wholesaler',
-    ipaUk: '/ˈhəʊlseɪlə(r)/',
     ipaUs: '/ˈhoʊlseɪlər/',
     pos: 'n.',
     cn: '批发商',
@@ -88,7 +82,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Retailer',
-    ipaUk: '/ˈriːteɪlə(r)/',
     ipaUs: '/ˈriːteɪlər/',
     pos: 'n.',
     cn: '零售商',
@@ -102,7 +95,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Customer',
-    ipaUk: '/ˈkʌstəmə(r)/',
     ipaUs: '/ˈkʌstəmər/',
     pos: 'n.',
     cn: '客户；顾客',
@@ -116,7 +108,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Order',
-    ipaUk: '/ˈɔːdə(r)/',
     ipaUs: '/ˈɔːrdər/',
     pos: 'n.',
     cn: '订单',
@@ -130,7 +121,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Purchase Order',
-    ipaUk: '/ˈpɜːtʃəs ɔːdə(r)/',
     ipaUs: '/ˈpɜːrtʃəs ɔːrdər/',
     pos: 'n.',
     cn: '采购订单',
@@ -144,7 +134,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Sample',
-    ipaUk: '/ˈsɑːmpl/',
     ipaUs: '/ˈsæmpl/',
     pos: 'n.',
     cn: '样品',
@@ -158,7 +147,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Lead Time',
-    ipaUk: '/ˈliːd taɪm/',
     ipaUs: '/ˈliːd taɪm/',
     pos: 'n.',
     cn: '生产周期；交货准备期',
@@ -172,7 +160,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Delivery',
-    ipaUk: '/dɪˈlɪvəri/',
     ipaUs: '/dɪˈlɪvəri/',
     pos: 'n.',
     cn: '交付；送货',
@@ -186,7 +173,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Shipment',
-    ipaUk: '/ˈʃɪpmənt/',
     ipaUs: '/ˈʃɪpmənt/',
     pos: 'n.',
     cn: '发货；装运；一批货',
@@ -200,7 +186,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Packaging',
-    ipaUk: '/ˈpækɪdʒɪŋ/',
     ipaUs: '/ˈpækɪdʒɪŋ/',
     pos: 'n.',
     cn: '包装',
@@ -214,7 +199,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Minimum Order Quantity',
-    ipaUk: '/ˈmɪnɪməm ɔːdə ˈkwɒntəti/',
     ipaUs: '/ˈmɪnɪməm ɔːrdər ˈkwɑːntəti/',
     pos: 'n.',
     cn: '最小起订量',
@@ -228,7 +212,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Customization',
-    ipaUk: '/ˌkʌstəmaɪˈzeɪʃn/',
     ipaUs: '/ˌkʌstəməˈzeɪʃn/',
     pos: 'n.',
     cn: '定制',
@@ -242,7 +225,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Warranty',
-    ipaUk: '/ˈwɒrənti/',
     ipaUs: '/ˈwɔːrənti/',
     pos: 'n.',
     cn: '质保；保修',
@@ -256,7 +238,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Payment Terms',
-    ipaUk: '/ˈpeɪmənt tɜːmz/',
     ipaUs: '/ˈpeɪmənt tɜːrmz/',
     pos: 'n.',
     cn: '付款方式；付款条件',
@@ -270,7 +251,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Incoterms',
-    ipaUk: '/ˈɪnkəʊtɜːmz/',
     ipaUs: '/ˈɪnkoʊtɜːrmz/',
     pos: 'n. (abbr.)',
     cn: '国际贸易术语解释通则',
@@ -284,7 +264,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'FOB',
-    ipaUk: '/ˌef əʊ ˈbiː/',
     ipaUs: '/ˌef oʊ ˈbiː/',
     pos: 'abbr.',
     cn: '装运港船上交货',
@@ -298,7 +277,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'CIF',
-    ipaUk: '/ˌsiː aɪ ˈef/',
     ipaUs: '/ˌsiː aɪ ˈef/',
     pos: 'abbr.',
     cn: '成本加保险费、运费',
@@ -312,7 +290,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'EXW',
-    ipaUk: '/ˌiː eks ˈdʌbljuː/',
     ipaUs: '/ˌiː eks ˈdʌbljuː/',
     pos: 'abbr.',
     cn: '工厂交货',
@@ -326,7 +303,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Technical Specification',
-    ipaUk: '/ˈteknɪkl ˌspesɪfɪˈkeɪʃn/',
     ipaUs: '/ˈteknɪkl ˌspesɪfɪˈkeɪʃn/',
     pos: 'n.',
     cn: '技术规格；技术参数',
@@ -340,7 +316,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Product Catalog',
-    ipaUk: '/ˈprɒdʌkt ˈkætəlɒɡ/',
     ipaUs: '/ˈprɑːdʌkt ˈkætəlɔːɡ/',
     pos: 'n.',
     cn: '产品目录',
@@ -354,7 +329,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Proforma Invoice',
-    ipaUk: '/prəʊˈfɔːmə ˈɪnvɔːs/',
     ipaUs: '/proʊˈfɔːrmə ˈɪnvɔːrs/',
     pos: 'n.',
     cn: '形式发票',
@@ -368,7 +342,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Commercial Invoice',
-    ipaUk: '/kəˈmɜːʃl ˈɪnvɔːs/',
     ipaUs: '/kəˈmɜːrʃl ˈɪnvɔːrs/',
     pos: 'n.',
     cn: '商业发票',
@@ -382,7 +355,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Bill of Lading',
-    ipaUk: '/bɪl əv ˈleɪdɪŋ/',
     ipaUs: '/bɪl əv ˈleɪdɪŋ/',
     pos: 'n.',
     cn: '提单',
@@ -396,7 +368,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Customs Clearance',
-    ipaUk: '/ˈkʌstəmz ˈklɪərəns/',
     ipaUs: '/ˈkʌstəmz ˈklɪərəns/',
     pos: 'n.',
     cn: '清关',
@@ -410,7 +381,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Export',
-    ipaUk: '/ˈekspɔːt/',
     ipaUs: '/ˈekspɔːrt/',
     pos: 'n. / v.',
     cn: '出口',
@@ -424,7 +394,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Import',
-    ipaUk: '/ˈɪmpɔːt/',
     ipaUs: '/ˈɪmpɔːrt/',
     pos: 'n. / v.',
     cn: '进口',
@@ -438,7 +407,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Price List',
-    ipaUk: '/ˈpraɪs lɪst/',
     ipaUs: '/ˈpraɪs lɪst/',
     pos: 'n.',
     cn: '价格表',
@@ -452,7 +420,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Packing List',
-    ipaUk: '/ˈpækɪŋ lɪst/',
     ipaUs: '/ˈpækɪŋ lɪst/',
     pos: 'n.',
     cn: '装箱单',
@@ -466,7 +433,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Certificate of Origin',
-    ipaUk: '/səˈtɪfɪkət əv ˈɒrɪdʒɪn/',
     ipaUs: '/sərˈtɪfɪkət əv ˈɔːrɪdʒɪn/',
     pos: 'n.',
     cn: '原产地证书',
@@ -480,7 +446,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Freight',
-    ipaUk: '/freɪt/',
     ipaUs: '/freɪt/',
     pos: 'n.',
     cn: '运费；货物',
@@ -494,7 +459,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Container',
-    ipaUk: '/kənˈteɪnə(r)/',
     ipaUs: '/kənˈteɪnər/',
     pos: 'n.',
     cn: '集装箱',
@@ -508,7 +472,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'LCL',
-    ipaUk: '/ˌel siː ˈel/',
     ipaUs: '/ˌel siː ˈel/',
     pos: 'abbr.',
     cn: '拼箱',
@@ -522,7 +485,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'FCL',
-    ipaUk: '/ˌef siː ˈel/',
     ipaUs: '/ˌef siː ˈel/',
     pos: 'abbr.',
     cn: '整箱',
@@ -536,7 +498,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Port of Loading',
-    ipaUk: '/ˈpɔːt əv ˈləʊdɪŋ/',
     ipaUs: '/ˈpɔːrt əv ˈloʊdɪŋ/',
     pos: 'n.',
     cn: '装运港',
@@ -550,7 +511,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Port of Discharge',
-    ipaUk: '/ˈpɔːt əv dɪsˈtʃɑːdʒ/',
     ipaUs: '/ˈpɔːrt əv dɪsˈtʃɑːrdʒ/',
     pos: 'n.',
     cn: '目的港；卸货港',
@@ -564,7 +524,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'ETA',
-    ipaUk: '/ˌiː tiː ˈeɪ/',
     ipaUs: '/ˌiː tiː ˈeɪ/',
     pos: 'abbr.',
     cn: '预计到达时间',
@@ -578,7 +537,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Unit Price',
-    ipaUk: '/ˈjuːnɪt praɪs/',
     ipaUs: '/ˈjuːnɪt praɪs/',
     pos: 'n.',
     cn: '单价',
@@ -592,7 +550,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Sample Fee',
-    ipaUk: '/ˈsɑːmpl fiː/',
     ipaUs: '/ˈsæmpl fiː/',
     pos: 'n.',
     cn: '样品费',
@@ -606,7 +563,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'OEM',
-    ipaUk: '/ˌəʊ iː ˈem/',
     ipaUs: '/ˌoʊ iː ˈem/',
     pos: 'abbr.',
     cn: '原始设备制造商；贴牌生产',
@@ -620,7 +576,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'After-Sales Service',
-    ipaUk: '/ˌɑːftə ˈseɪlz ˈsɜːvɪs/',
     ipaUs: '/ˌæftər ˈseɪlz ˈsɜːrvɪs/',
     pos: 'n.',
     cn: '售后服务',
@@ -634,7 +589,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'T/T',
-    ipaUk: '/ˌtiː ˈtiː/',
     ipaUs: '/ˌtiː ˈtiː/',
     pos: 'abbr.',
     cn: '电汇',
@@ -648,7 +602,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'L/C',
-    ipaUk: '/ˌel ˈsiː/',
     ipaUs: '/ˌel ˈsiː/',
     pos: 'abbr.',
     cn: '信用证',
@@ -662,7 +615,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Deposit',
-    ipaUk: '/dɪˈpɒzɪt/',
     ipaUs: '/dɪˈpɑːzɪt/',
     pos: 'n.',
     cn: '定金；订金',
@@ -676,7 +628,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Balance Payment',
-    ipaUk: '/ˈbæləns ˈpeɪmənt/',
     ipaUs: '/ˈbæləns ˈpeɪmənt/',
     pos: 'n.',
     cn: '尾款',
@@ -690,7 +641,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'DDP',
-    ipaUk: '/ˌdiː diː ˈpiː/',
     ipaUs: '/ˌdiː diː ˈpiː/',
     pos: 'abbr.',
     cn: '完税后交货',
@@ -704,7 +654,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Spare Parts',
-    ipaUk: '/ˈspeə pɑːts/',
     ipaUs: '/ˈspær pɑːrts/',
     pos: 'n.',
     cn: '备件；零配件',
@@ -718,7 +667,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Claim',
-    ipaUk: '/kleɪm/',
     ipaUs: '/kleɪm/',
     pos: 'n. / v.',
     cn: '索赔；投诉',
@@ -732,7 +680,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Discount',
-    ipaUk: '/ˈdɪskaʊnt/',
     ipaUs: '/ˈdɪskaʊnt/',
     pos: 'n.',
     cn: '折扣',
@@ -746,7 +693,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Contract',
-    ipaUk: '/ˈkɒntrækt/',
     ipaUs: '/ˈkɑːntrækt/',
     pos: 'n.',
     cn: '合同',
@@ -762,7 +708,6 @@ export const vocab4: Vocabulary[] = [
   // ------------------------------- daily -------------------------------
   {
     en: 'What is the frame made of?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '框架是什么材料做的？',
@@ -776,7 +721,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Is this window thermally insulated?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '这扇窗有隔热保温功能吗？',
@@ -790,7 +734,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Does this product provide good sound insulation?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '这款产品的隔音效果好吗？',
@@ -804,7 +747,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'What is the glass thickness?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃厚度是多少？',
@@ -818,7 +760,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Can you provide a customized size?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '你们能提供定制尺寸吗？',
@@ -832,7 +773,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'What is the delivery time?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '交货时间是什么时候？',
@@ -846,7 +786,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Could you send me the product catalog?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '你能把产品目录发给我吗？',
@@ -860,7 +799,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Please confirm the dimensions.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '请确认尺寸。',
@@ -874,7 +812,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'We need to improve the airtightness.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '我们需要提高气密性。',
@@ -888,7 +825,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'The gasket needs to be replaced.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '密封胶条需要更换。',
@@ -902,7 +838,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Could you clarify the U-value of this glazing?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '你能说明一下这套玻璃的U值吗？',
@@ -916,7 +851,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Please check the drawing before production.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '请在生产前核对图纸。',
@@ -930,7 +864,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'We found water leakage at the bottom corner.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '我们发现底部角落有漏水。',
@@ -944,7 +877,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'What is the warranty period?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '质保期是多久？',
@@ -958,7 +890,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Can you offer a better price for bulk orders?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '批量订单你们能给更优惠的价格吗？',
@@ -972,7 +903,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Please quote us your best FOB price.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '请报给我方最优惠的FOB价格。',
@@ -986,7 +916,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'What is the minimum order quantity?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '最小起订量是多少？',
@@ -1000,7 +929,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'When can we expect the samples?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '我们什么时候能收到样品？',
@@ -1014,7 +942,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Could you check the hardware finish for us?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '你们能帮我们检查一下五金表面处理吗？',
@@ -1028,7 +955,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'We would like to visit your factory.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '我们想参观你们的工厂。',
@@ -1042,7 +968,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Please send the proforma invoice so we can arrange payment.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '请发送形式发票，以便我们安排付款。',
@@ -1056,7 +981,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Please update the ETA for this shipment.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '请更新这批货的预计到达时间。',
@@ -1070,7 +994,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Could you provide the test report for wind load resistance?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '你们能提供抗风压测试报告吗？',
@@ -1084,7 +1007,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'We require a certificate of origin for customs clearance.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '我们需要原产地证用于清关。',
@@ -1098,7 +1020,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'The glass arrived broken and we need replacements.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃到货时破损，我们需要更换。',
@@ -1112,7 +1033,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Please confirm the packing list before shipping.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '发货前请确认装箱单。',
@@ -1126,7 +1046,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'How do you handle after-sales service?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '你们如何处理售后服务？',
@@ -1140,7 +1059,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Can you customize the color to match our project?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '你们能定制颜色以匹配我们的项目吗？',
@@ -1154,7 +1072,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'What is the lead time for this model?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '这个型号的生产周期是多久？',
@@ -1168,7 +1085,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'We are not satisfied with the surface finish.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '我们对表面处理不满意。',
@@ -1182,7 +1098,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Please advise the port of loading.',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '请告知装运港。',
@@ -1196,7 +1111,6 @@ export const vocab4: Vocabulary[] = [
   },
   {
     en: 'Could you hold this price for another week?',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '你们能把这个价格再保留一周吗？',

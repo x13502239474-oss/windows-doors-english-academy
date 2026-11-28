@@ -4,20 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        bone: '#F7F5F1',
-        paper: '#FFFFFF',
-        ink: '#1B1F1E',
-        slateink: '#4A524F',
-        muted: '#797F7B',
-        line: '#D8D5CD',
-        blueprint: '#1B4B7A',
-        blueprintlight: '#E8EFF5',
-        silver: '#AEB6B9',
-        ochre: '#A97B43',
+        bone: '#F3EFE7',
+        paper: '#FFFCF7',
+        ink: '#171B19',
+        slateink: '#48504B',
+        muted: '#737A74',
+        line: '#DCD5C7',
+        blueprint: '#173B5C',
+        blueprintlight: '#E9F0F5',
+        silver: '#B7BDBC',
+        ochre: '#B37B4B',
       },
       fontFamily: {
-        editorial: ['Georgia', '"Times New Roman"', '"Songti SC"', '"SimSun"', 'serif'],
-        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+        editorial: ['"Iowan Old Style"', '"Palatino Linotype"', 'Palatino', 'Georgia', '"Songti SC"', 'serif'],
+        example: ['Inter', '"Helvetica Neue"', 'Arial', '"Segoe UI"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
         mono: ['"SFMono-Regular"', 'Consolas', '"Liberation Mono"', 'monospace'],
       },
       letterSpacing: {

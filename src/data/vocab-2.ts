@@ -4,7 +4,6 @@ export const vocab2: Vocabulary[] = [
   // ------------------------------ hardware ------------------------------
   {
     en: 'Hinge',
-    ipaUk: '/hɪndʒ/',
     ipaUs: '/hɪndʒ/',
     pos: 'n.',
     cn: '铰链；合页',
@@ -18,7 +17,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Handle',
-    ipaUk: '/ˈhændl/',
     ipaUs: '/ˈhændl/',
     pos: 'n.',
     cn: '把手；执手',
@@ -32,7 +30,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Lock',
-    ipaUk: '/lɒk/',
     ipaUs: '/lɑːk/',
     pos: 'n.',
     cn: '锁；锁闭',
@@ -46,7 +43,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Lock Cylinder',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '锁芯',
@@ -60,7 +56,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Multipoint Lock',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '多点锁',
@@ -74,7 +69,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Roller',
-    ipaUk: '/ˈrəʊlə/',
     ipaUs: '/ˈroʊlər/',
     pos: 'n.',
     cn: '滚轮；滑轮',
@@ -88,7 +82,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Track',
-    ipaUk: '/træk/',
     ipaUs: '/træk/',
     pos: 'n.',
     cn: '轨道；滑轨',
@@ -102,7 +95,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Pulley',
-    ipaUk: '/ˈpʊli/',
     ipaUs: '/ˈpʊli/',
     pos: 'n.',
     cn: '滑轮',
@@ -116,7 +108,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Friction Stay',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '摩擦撑挡',
@@ -130,7 +121,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Restrictor',
-    ipaUk: '/rɪˈstrɪktə/',
     ipaUs: '/rɪˈstrɪktər/',
     pos: 'n.',
     cn: '限位器',
@@ -144,7 +134,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Stay Arm',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '撑挡臂',
@@ -158,7 +147,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Latch',
-    ipaUk: '/lætʃ/',
     ipaUs: '/lætʃ/',
     pos: 'n.',
     cn: '碰锁；锁舌',
@@ -172,7 +160,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Bolt',
-    ipaUk: '/bəʊlt/',
     ipaUs: '/boʊlt/',
     pos: 'n.',
     cn: '螺栓；插销',
@@ -186,7 +173,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Screw',
-    ipaUk: '/skruː/',
     ipaUs: '/skruː/',
     pos: 'n.',
     cn: '螺钉',
@@ -200,7 +186,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Fastener',
-    ipaUk: '/ˈfɑːsnə/',
     ipaUs: '/ˈfæsnər/',
     pos: 'n.',
     cn: '紧固件',
@@ -214,7 +199,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Corner Connector',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '角码；角连接件',
@@ -228,7 +212,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Drainage Cap',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '排水盖',
@@ -242,7 +225,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Window Screen',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '纱窗',
@@ -256,7 +238,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Fly Screen',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '防虫纱窗',
@@ -270,7 +251,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Screen Mesh',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '纱网',
@@ -284,7 +264,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Sliding Door Hardware',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '推拉门五金',
@@ -298,7 +277,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Cremone Bolt',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '联动插销；克雷莫内插销',
@@ -312,7 +290,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Espagnolette',
-    ipaUk: '/ɪˌspænjəˈlet/',
     ipaUs: '/ɪˌspænjəˈlet/',
     pos: 'n.',
     cn: '多点锁闭杆',
@@ -326,7 +303,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Gearbox',
-    ipaUk: '/ˈɡɪəbɒks/',
     ipaUs: '/ˈɡɪrbɑːks/',
     pos: 'n.',
     cn: '传动箱；齿轮箱',
@@ -340,7 +316,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Locking Point',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '锁点',
@@ -354,7 +329,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Strike Plate',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '锁扣板；锁挡',
@@ -368,7 +342,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Concealed Hinge',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '暗铰链',
@@ -382,7 +355,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Butt Hinge',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '合页；平铰链',
@@ -396,7 +368,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Casement Hinge',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '平开窗铰链',
@@ -410,7 +381,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Friction Hinge',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '摩擦铰链',
@@ -424,7 +394,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Window Handle',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '窗执手',
@@ -438,7 +407,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Lever Handle',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '执手；杠杆式把手',
@@ -452,7 +420,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Pull Handle',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '拉手',
@@ -466,7 +433,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Door Handle',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '门把手',
@@ -480,7 +446,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Knob',
-    ipaUk: '/nɒb/',
     ipaUs: '/nɑːb/',
     pos: 'n.',
     cn: '球形把手',
@@ -494,7 +459,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Lock Case',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '锁体',
@@ -508,7 +472,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Deadbolt',
-    ipaUk: '/ˈdedbəʊlt/',
     ipaUs: '/ˈdedboʊlt/',
     pos: 'n.',
     cn: '死锁舌',
@@ -522,7 +485,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Mortise Lock',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '插芯锁',
@@ -536,7 +498,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Rim Lock',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '贴面锁；明装锁',
@@ -550,7 +511,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Double Cylinder',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '双锁芯',
@@ -564,7 +524,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Thumbturn Cylinder',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '旋钮锁芯',
@@ -578,7 +537,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Multipoint Locking System',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '多点锁闭系统',
@@ -592,7 +550,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Lock Rod',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '锁杆',
@@ -606,7 +563,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Roller Carriage',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '滚轮滑座',
@@ -620,7 +576,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Guide Roller',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '导向轮',
@@ -634,7 +589,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Nylon Roller',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '尼龙轮',
@@ -648,7 +602,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Steel Roller',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '钢轮',
@@ -662,7 +615,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Bottom Track',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '下轨',
@@ -678,7 +630,6 @@ export const vocab2: Vocabulary[] = [
   // -------------------------------- glass --------------------------------
   {
     en: 'Float Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '浮法玻璃',
@@ -692,7 +643,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Tempered Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '钢化玻璃',
@@ -706,7 +656,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Toughened Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '钢化玻璃（英式叫法）',
@@ -720,7 +669,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Laminated Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '夹层玻璃',
@@ -734,7 +682,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Insulated Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '中空玻璃',
@@ -748,7 +695,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Double Glazing',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '双层中空玻璃',
@@ -762,7 +708,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Triple Glazing',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '三层中空玻璃',
@@ -776,7 +721,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Low-E Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '低辐射玻璃',
@@ -790,7 +734,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Tinted Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '着色玻璃',
@@ -804,7 +747,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Frosted Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '磨砂玻璃',
@@ -818,7 +760,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Reflective Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '镀膜反射玻璃',
@@ -832,7 +773,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Acoustic Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '隔声玻璃',
@@ -846,7 +786,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Solar Control Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '遮阳玻璃；太阳控制玻璃',
@@ -860,7 +799,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Spacer Bar',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '间隔条',
@@ -874,7 +812,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Desiccant',
-    ipaUk: '/ˈdesɪkənt/',
     ipaUs: '/ˈdesɪkənt/',
     pos: 'n.',
     cn: '干燥剂',
@@ -888,7 +825,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Argon Gas',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '氩气',
@@ -902,7 +838,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Glazing Bead',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃压条；压线',
@@ -916,7 +851,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Glass Thickness',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃厚度',
@@ -930,7 +864,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Glass Pane',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃片；玻璃板',
@@ -944,7 +877,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Glass Unit',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃单元',
@@ -958,7 +890,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Warm Edge Spacer',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '暖边间隔条',
@@ -972,7 +903,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Annealed Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '退火玻璃；普通玻璃',
@@ -986,7 +916,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Heat Strengthened Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '半钢化玻璃',
@@ -1000,7 +929,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Heat Soaked Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '均质钢化玻璃',
@@ -1014,7 +942,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Bent Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '弯玻璃；弧形玻璃',
@@ -1028,7 +955,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Insulated Glass Unit',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '中空玻璃单元（IGU）',
@@ -1042,7 +968,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Double Glazed Unit',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '双层中空玻璃单元',
@@ -1056,7 +981,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Triple Glazed Unit',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '三层中空玻璃单元',
@@ -1070,7 +994,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Secondary Glazing',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '附加内侧窗；二次窗',
@@ -1084,7 +1007,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Glazing System',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃装配系统',
@@ -1098,7 +1020,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Glazing Compound',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃腻子；密封胶泥',
@@ -1112,7 +1033,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Glass Edge',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '玻璃边部',
@@ -1126,7 +1046,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Edge Seal',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '边缘密封',
@@ -1140,7 +1059,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Air Gap',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '空气层；空气间隙',
@@ -1154,7 +1072,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Cavity',
-    ipaUk: '/ˈkævəti/',
     ipaUs: '/ˈkævəti/',
     pos: 'n.',
     cn: '腔体；空腔',
@@ -1168,7 +1085,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Outer Pane',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '外片玻璃',
@@ -1182,7 +1098,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Inner Pane',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '内片玻璃',
@@ -1196,7 +1111,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Low-E Coating',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '低辐射镀膜',
@@ -1210,7 +1124,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Hard Coat',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '硬镀膜',
@@ -1224,7 +1137,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Soft Coat',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '软镀膜',
@@ -1238,7 +1150,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Solar Control Coating',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '遮阳镀膜；太阳控制膜',
@@ -1252,7 +1163,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Low Iron Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '超白玻璃；低铁玻璃',
@@ -1266,7 +1176,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Clear Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '透明玻璃；白玻',
@@ -1280,7 +1189,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Patterned Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '压花玻璃；花纹玻璃',
@@ -1294,7 +1202,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Wired Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '夹丝玻璃',
@@ -1308,7 +1215,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Fire Rated Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '防火玻璃',
@@ -1322,7 +1228,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Self Cleaning Glass',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '自清洁玻璃',
@@ -1336,7 +1241,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'PVB Interlayer',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: 'PVB 中间膜',
@@ -1352,7 +1256,6 @@ export const vocab2: Vocabulary[] = [
   // ----------------------------- performance -----------------------------
   {
     en: 'Sound Insulation',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '隔声性能',
@@ -1366,7 +1269,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Soundproofing',
-    ipaUk: '/ˈsaʊndpruːfɪŋ/',
     ipaUs: '/ˈsaʊndpruːfɪŋ/',
     pos: 'n.',
     cn: '隔音处理；隔音做法',
@@ -1380,7 +1282,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Acoustic Performance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '声学性能',
@@ -1394,7 +1295,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Noise Reduction',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '降噪',
@@ -1408,7 +1308,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Sound Transmission',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '声音传播；声透射',
@@ -1422,7 +1321,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Sound Transmission Class',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '声透射等级（STC）',
@@ -1436,7 +1334,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Thermal Insulation',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '隔热保温性能；保温材料',
@@ -1450,7 +1347,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Thermal Break',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '断桥隔热结构',
@@ -1464,7 +1360,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Thermal Conductivity',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '导热系数',
@@ -1478,7 +1373,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Thermal Performance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '热工性能',
@@ -1492,7 +1386,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Heat Transfer',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '热传递',
@@ -1506,7 +1399,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Heat Loss',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '热损失',
@@ -1520,7 +1412,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Energy Efficiency',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '能源效率；节能性',
@@ -1534,7 +1425,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Airtightness',
-    ipaUk: '/ˌeəˈtaɪtnəs/',
     ipaUs: '/ˌerˈtaɪtnəs/',
     pos: 'n.',
     cn: '气密性',
@@ -1548,7 +1438,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Watertightness',
-    ipaUk: '/ˌwɔːtəˈtaɪtnəs/',
     ipaUs: '/ˌwɔːtərˈtaɪtnəs/',
     pos: 'n.',
     cn: '水密性',
@@ -1562,7 +1451,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Wind Resistance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '抗风压性能',
@@ -1576,7 +1464,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Wind Load',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '风荷载',
@@ -1590,7 +1477,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Condensation',
-    ipaUk: '/ˌkɒndenˈseɪʃn/',
     ipaUs: '/ˌkɑːndenˈseɪʃn/',
     pos: 'n.',
     cn: '结露；冷凝',
@@ -1604,7 +1490,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'U-value',
-    ipaUk: '',
     ipaUs: '',
     pos: 'n.',
     cn: '传热系数（U 值）',
@@ -1618,7 +1503,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'R-value',
-    ipaUk: '',
     ipaUs: '',
     pos: 'n.',
     cn: '热阻（R 值）',
@@ -1632,7 +1516,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Solar Heat Gain',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '太阳得热',
@@ -1646,7 +1529,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Solar Heat Gain Coefficient',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '太阳得热系数（SHGC）',
@@ -1660,7 +1542,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'UV Resistance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '抗紫外线性能',
@@ -1674,7 +1555,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Corrosion Resistance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '耐腐蚀性',
@@ -1688,7 +1568,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Durability',
-    ipaUk: '/ˌdjʊərəˈbɪləti/',
     ipaUs: '/ˌdʊrəˈbɪləti/',
     pos: 'n.',
     cn: '耐久性',
@@ -1702,7 +1581,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Fire Resistance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '耐火性能',
@@ -1716,7 +1594,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Air Leakage',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '空气渗漏量',
@@ -1730,7 +1607,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Water Penetration',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '雨水渗漏',
@@ -1744,7 +1620,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Acoustic Rating',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '声学等级',
@@ -1758,7 +1633,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Thermal Bridging',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '热桥',
@@ -1772,7 +1646,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Sound Reduction Index',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '隔声量（R 值）',
@@ -1786,7 +1659,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Weighted Sound Reduction Index',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '计权隔声量（Rw）',
@@ -1800,7 +1672,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Decibel',
-    ipaUk: '/ˈdesɪbel/',
     ipaUs: '/ˈdesɪbel/',
     pos: 'n.',
     cn: '分贝',
@@ -1814,7 +1685,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Sound Absorption',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '吸声',
@@ -1828,7 +1698,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Sound Transmission Loss',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '声透射损失',
@@ -1842,7 +1711,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Thermal Resistance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '热阻',
@@ -1856,7 +1724,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Thermal Transmittance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '传热系数；热传递系数',
@@ -1870,7 +1737,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'U Factor',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: 'U 因子（美制传热系数）',
@@ -1884,7 +1750,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Lambda Value',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '导热系数 λ 值',
@@ -1898,7 +1763,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Heat Flow',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '热流',
@@ -1912,7 +1776,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Conduction',
-    ipaUk: '/kənˈdʌkʃn/',
     ipaUs: '/kənˈdʌkʃn/',
     pos: 'n.',
     cn: '热传导',
@@ -1926,7 +1789,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Convection',
-    ipaUk: '/kənˈvekʃn/',
     ipaUs: '/kənˈvekʃn/',
     pos: 'n.',
     cn: '对流',
@@ -1940,7 +1802,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Radiation',
-    ipaUk: '/ˌreɪdiˈeɪʃn/',
     ipaUs: '/ˌreɪdiˈeɪʃn/',
     pos: 'n.',
     cn: '热辐射',
@@ -1954,7 +1815,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Solar Radiation',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '太阳辐射',
@@ -1968,7 +1828,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Visible Transmittance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '可见光透射比',
@@ -1982,7 +1841,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Light Transmittance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '透光率',
@@ -1996,7 +1854,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Air Permeability',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '空气渗透性',
@@ -2010,7 +1867,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Structural Performance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '结构性能',
@@ -2024,7 +1880,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Condensation Resistance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '抗结露性能',
@@ -2038,7 +1893,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Dew Point',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '露点',
@@ -2052,7 +1906,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Cold Bridge',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '冷桥',
@@ -2066,7 +1919,6 @@ export const vocab2: Vocabulary[] = [
   },
   {
     en: 'Weather Resistance',
-    ipaUk: '',
     ipaUs: '',
     pos: 'phrase',
     cn: '耐候性',

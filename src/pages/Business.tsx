@@ -106,7 +106,7 @@ export function BusinessPage() {
                   <span className={`label-mono ${line.speaker === 'Seller' ? 'text-muted' : 'text-blueprint'}`}>{line.speaker === 'Seller' ? 'SUPPLIER / 卖方' : 'CUSTOMER / 买方'}</span>
                   <SpeakButton text={line.en} compact />
                 </div>
-                <p className="mt-3 font-editorial text-[15px] leading-7">{line.en}</p>
+                <p className="font-example mt-3 text-[15px] leading-7">{line.en}</p>
                 <p className="mt-2 text-xs leading-6 text-slateink">{line.cn}</p>
               </div>
             ))}
@@ -124,7 +124,7 @@ export function BusinessPage() {
                 </button>
               </div>
               <div className="p-5">
-                <p className="whitespace-pre-line font-editorial text-[14px] leading-8">{scenario.template}</p>
+                <p className="whitespace-pre-line font-example text-[14px] leading-8">{scenario.template}</p>
                 <div className="mt-5 border-t border-line pt-4"><p className="whitespace-pre-line text-xs leading-7 text-slateink">{scenario.templateCn}</p></div>
               </div>
             </div>
@@ -143,7 +143,7 @@ export function BusinessPage() {
                 return (
                   <div key={fid} className="border-b border-line/70 pb-3 last:border-0">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="font-mono text-[12px] font-semibold leading-6 text-blueprint">{e.en}</p>
+                      <p className="font-example text-[12px] font-semibold leading-6 text-blueprint">{e.en}</p>
                       <button type="button" onClick={() => toggleSentence(fid)} className={`shrink-0 p-1 ${fav ? 'text-ochre' : 'text-silver hover:text-ink'}`} title={fav ? '取消收藏' : '收藏该句型'}><Star size={15} fill={fav ? 'currentColor' : 'none'} /></button>
                     </div>
                     <p className="mt-1 text-xs text-slateink">{e.cn}</p>

@@ -21,9 +21,7 @@ export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
 export interface Vocabulary {
   /** Unique English headword / phrase; used as the stable id. */
   en: string;
-  /** British phonetic transcription, e.g. /ˈwɪndəʊ/. Empty string if not applicable. */
-  ipaUk: string;
-  /** American phonetic transcription; empty string when not available. */
+  /** General American phonetic transcription, filled from src/data/usIpa.ts. */
   ipaUs?: string;
   /** Part of speech: n. / v. / adj. / phrase / abbr. */
   pos: string;

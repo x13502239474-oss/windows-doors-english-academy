@@ -23,17 +23,17 @@ const MOBILE_PRIMARY = [NAV[0], NAV[1], NAV[2], NAV[6]];
 
 function Brand() {
   return (
-    <NavLink to="/" className="flex items-center gap-3 group" aria-label="返回首页">
+    <NavLink to="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="返回首页">
       <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden="true">
-        <rect x="1" y="1" width="38" height="38" fill="#1B1F1E" />
-        <rect x="7" y="5" width="26" height="30" fill="none" stroke="#F7F5F1" strokeWidth="1.3" />
-        <line x1="20" y1="5" x2="20" y2="35" stroke="#F7F5F1" strokeWidth="1.3" />
-        <line x1="7" y1="20" x2="33" y2="20" stroke="#5E93C2" strokeWidth="1.3" />
-        <rect x="10" y="8" width="7" height="9" fill="#1B4B7A" />
+        <rect x="1" y="1" width="38" height="38" fill="#171B19" />
+        <rect x="7" y="5" width="26" height="30" fill="none" stroke="#FFFCF7" strokeWidth="1.3" />
+        <line x1="20" y1="5" x2="20" y2="35" stroke="#FFFCF7" strokeWidth="1.3" />
+        <line x1="7" y1="20" x2="33" y2="20" stroke="#6E9BBE" strokeWidth="1.3" />
+        <rect x="10" y="8" width="7" height="9" fill="#B37B4B" />
       </svg>
-      <div className="leading-tight">
-        <div className="font-editorial text-[15px] font-semibold tracking-tight group-hover:text-blueprint">WINDOWS &amp; DOORS</div>
-        <div className="label-mono text-[8px] text-muted">ENGLISH ACADEMY</div>
+      <div className="min-w-0 leading-tight">
+        <div className="truncate font-editorial text-[13px] font-semibold tracking-tight group-hover:text-blueprint sm:text-[15px]">WINDOWS &amp; DOORS</div>
+        <div className="label-mono text-[7px] text-muted sm:text-[8px]">ENGLISH ACADEMY</div>
       </div>
     </NavLink>
   );
@@ -44,10 +44,10 @@ function Header() {
   const today = todayKey();
   const todayCount = data.dailyStats[today] ?? 0;
   return (
-    <header className="sticky top-0 z-40 hidden border-b border-line bg-bone/95 backdrop-blur md:block">
-      <div className="mx-auto flex h-[70px] max-w-[1320px] items-center justify-between px-10">
+    <header className="sticky top-0 z-40 hidden border-b border-line bg-paper/95 backdrop-blur lg:block">
+      <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-6 px-6 xl:px-10">
         <Brand />
-        <nav className="flex items-center gap-7" aria-label="主导航">
+        <nav className="flex items-center gap-5 xl:gap-7" aria-label="主导航">
           {NAV.map((item) => (
             <NavLink key={item.path} to={item.path} end={item.path === '/'}
               className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
@@ -55,16 +55,16 @@ function Header() {
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-5">
-          <NavLink to="/dictionary" className="text-muted transition hover:text-ink" title="搜索词汇">
-            <Search size={18} />
+        <div className="flex shrink-0 items-center gap-4">
+          <NavLink to="/dictionary" className="flex h-10 w-10 items-center justify-center border border-line bg-white text-muted transition hover:border-blueprint hover:text-blueprint" title="搜索词汇" aria-label="搜索词汇">
+            <Search size={17} />
           </NavLink>
-          <div className="flex items-center gap-4 border-l border-line pl-5">
+          <div className="flex items-center gap-4 border-l border-line pl-4">
             <div className="flex items-center gap-1.5 text-xs font-semibold tabular">
               <Flame size={15} className="text-ochre" /> {data.streak}
-              <span className="hidden font-normal text-muted lg:inline">天连续</span>
+              <span className="hidden font-normal text-muted xl:inline">天连续</span>
             </div>
-            <div className="text-xs tabular"><span className="font-bold text-blueprint">{todayCount}</span> <span className="text-muted">/ 20 今日</span></div>
+            <div className="hidden text-xs tabular xl:block"><span className="font-bold text-blueprint">{todayCount}</span> <span className="text-muted">/ 20 今日</span></div>
           </div>
         </div>
       </div>
@@ -75,11 +75,11 @@ function Header() {
 function MobileHeader() {
   const { data } = useUserStore();
   return (
-    <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-line bg-bone/95 px-4 backdrop-blur md:hidden">
+    <header className="sticky top-0 z-40 flex h-[58px] items-center justify-between border-b border-line bg-paper/95 px-3.5 backdrop-blur lg:hidden">
       <Brand />
-      <div className="flex items-center gap-3 text-xs tabular">
+      <div className="flex shrink-0 items-center gap-2 text-xs tabular">
         <span className="flex items-center gap-1"><Flame size={14} className="text-ochre" />{data.streak}</span>
-        <NavLink to="/dictionary" className="text-muted"><Search size={18} /></NavLink>
+        <NavLink to="/dictionary" className="flex h-10 w-10 items-center justify-center border border-line bg-white text-muted" aria-label="搜索词汇"><Search size={17} /></NavLink>
       </div>
     </header>
   );
@@ -96,16 +96,16 @@ function MobileNav() {
   return (
     <>
       {moreOpen && (
-        <div className="fixed inset-0 z-40 md:hidden" role="dialog" aria-label="更多导航">
-          <div className="absolute inset-0 bg-ink/40" onClick={() => setMoreOpen(false)} />
-          <div className="absolute bottom-[76px] left-3 right-3 border border-line bg-white p-2 shadow-2xl">
+        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-label="更多导航">
+          <div className="absolute inset-0 bg-ink/45" onClick={() => setMoreOpen(false)} />
+          <div className="absolute bottom-[calc(76px+env(safe-area-inset-bottom))] left-3 right-3 border border-line bg-paper p-2 shadow-2xl">
             <div className="flex items-center justify-between px-3 py-2">
               <span className="label-mono text-blueprint">More sections</span>
-              <button type="button" onClick={() => setMoreOpen(false)} className="p-2 text-muted" aria-label="关闭"><X size={18} /></button>
+              <button type="button" onClick={() => setMoreOpen(false)} className="flex h-10 w-10 items-center justify-center text-muted" aria-label="关闭"><X size={18} /></button>
             </div>
             {extra.map((item) => (
               <button key={item.path} type="button" onClick={() => navigate(item.path)}
-                className="flex w-full items-center gap-3 border-t border-line px-3 py-3 text-left text-sm active:bg-bone">
+                className="flex min-h-12 w-full items-center gap-3 border-t border-line px-3 py-3 text-left text-sm active:bg-bone">
                 <item.icon size={18} className="text-blueprint" />
                 <span className="font-medium">{item.cn}</span>
                 <span className="ml-auto text-[11px] uppercase tracking-wider text-muted">{item.en}</span>
@@ -114,12 +114,12 @@ function MobileNav() {
           </div>
         </div>
       )}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-line bg-white/97 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-line bg-paper/97 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
         aria-label="移动端导航">
         <div className="grid grid-cols-5">
           {MOBILE_PRIMARY.map((item) => (
             <NavLink key={item.path} to={item.path} end={item.path === '/'}
-              className={({ isActive }) => `flex min-h-[62px] flex-col items-center justify-center gap-1 ${isActive ? 'text-blueprint' : 'text-muted'}`}>
+              className={({ isActive }) => `relative flex min-h-[62px] flex-col items-center justify-center gap-1 ${isActive ? 'text-blueprint' : 'text-muted'}`}>
               {({ isActive }) => <>
                 <item.icon size={20} strokeWidth={isActive ? 2.2 : 1.7} />
                 <span className="text-[10px] font-semibold">{item.cn}</span>
@@ -171,7 +171,7 @@ export function Layout() {
       <Header />
       <MobileHeader />
       <main className="safe-bottom"><Outlet /></main>
-      <div className="hidden md:block"><Footer /></div>
+      <div className="hidden lg:block"><Footer /></div>
       <MobileNav />
     </div>
   );

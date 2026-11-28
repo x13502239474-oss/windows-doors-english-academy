@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Dices, Search, SlidersHorizontal, Star, Check, X } from 'lucide-react';
-import { vocabulary } from '../data';
+import { compareHeadword, displayIpa, vocabulary } from '../data';
 import { CATEGORIES, CATEGORY_MAP, DIFFICULTY_EN, DIFFICULTY_LABEL } from '../data/categories';
 import { DifficultyBadge, PageIntro, SpeakButton } from '../components/ui';
 import { todayKey, useUserStore } from '../store/UserStore';
@@ -33,9 +33,9 @@ export function Dictionary() {
       if (status === 'due' && (!rec?.due || rec.due > today)) return false;
       return true;
     });
-    if (sort === 'category') return list.sort((a, b) => a.category.localeCompare(b.category) || a.en.localeCompare(b.en));
-    if (sort === 'recent') return list.sort((a, b) => (data.words[b.en]?.lastReviewed || '').localeCompare(data.words[a.en]?.lastReviewed || '') || a.en.localeCompare(b.en));
-    return list.sort((a, b) => a.en.localeCompare(b.en));
+    if (sort === 'category') return list.sort((a, b) => a.category.localeCompare(b.category) || compareHeadword(a.en, b.en));
+    if (sort === 'recent') return list.sort((a, b) => (data.words[b.en]?.lastReviewed || '').localeCompare(data.words[a.en]?.lastReviewed || '') || compareHeadword(a.en, b.en));
+    return list.sort((a, b) => compareHeadword(a.en, b.en));
   }, [query, category, difficulty, status, sort, data.words, today]);
 
   const randomWord = () => {
@@ -49,7 +49,7 @@ export function Dictionary() {
   return (
     <div>
       <PageIntro kicker="02 / DICTIONARY" title="Industry Dictionary" cn="门窗行业专业词典"
-        description={`${vocabulary.length} 条经过筛选的行业词条与专业短语，含英式/美式音标、发音、行业例句、专业语境与关联词汇。`}
+        description={`${vocabulary.length} 条经过筛选的行业词条与专业短语，统一标注美式音标并提供美式发音、行业例句、专业语境与关联词汇。`}
         right={<div className="flex gap-2"><button type="button" onClick={randomWord} className="btn-outline"><Dices size={16} /> 随机抽词</button></div>} />
 
       <div className="mx-auto max-w-[1320px] px-5 py-10 md:px-10">
@@ -57,8 +57,8 @@ export function Dictionary() {
         <div className="flex flex-col gap-3 md:flex-row">
           <div className="relative flex-1">
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-            <input className="field pl-11" value={query} onChange={(e) => { setQuery(e.target.value); setVisible(40); }}
-              placeholder="Search English or Chinese / 搜索英文或中文释义" aria-label="搜索词汇" />
+            <input className="field !pl-11 !pr-10" value={query} onChange={(e) => { setQuery(e.target.value); setVisible(40); }}
+              placeholder="搜索英文 / 中文，如 gasket" aria-label="搜索词汇" />
             {query && <button type="button" onClick={() => setQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted" aria-label="清除搜索"><X size={16} /></button>}
           </div>
           <select className="field md:w-48" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} aria-label="排序方式">
@@ -69,9 +69,12 @@ export function Dictionary() {
         {/* Filters */}
         <div className="mt-6 border border-line bg-white">
           <div className="flex items-center gap-2 border-b border-line px-4 py-3 label-mono text-blueprint"><SlidersHorizontal size={14} /> Filters / 筛选</div>
-          <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-3">
-            <button type="button" className={`chip ${category === 'all' ? 'active' : ''}`} onClick={() => setCategory('all')}>全部分类</button>
-            {CATEGORIES.map((c) => <button key={c.key} type="button" className={`chip ${category === c.key ? 'active' : ''}`} onClick={() => setCategory(c.key)}>{c.cn}</button>)}
+          <div className="relative">
+            <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 py-3 pr-10 md:flex-wrap md:overflow-visible md:pr-4">
+              <button type="button" className={`chip shrink-0 ${category === 'all' ? 'active' : ''}`} onClick={() => setCategory('all')}>全部分类</button>
+              {CATEGORIES.map((c) => <button key={c.key} type="button" className={`chip shrink-0 ${category === c.key ? 'active' : ''}`} onClick={() => setCategory(c.key)}>{c.cn}</button>)}
+            </div>
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent md:hidden" aria-hidden="true" />
           </div>
           <div className="flex flex-wrap gap-2 border-t border-line px-4 py-3">
             <button type="button" className={`chip ${difficulty === 'all' ? 'active' : ''}`} onClick={() => setDifficulty('all')}>全部难度</button>
@@ -101,19 +104,19 @@ export function Dictionary() {
             return (
               <div key={w.en} className="grid grid-cols-[1.7fr_1.35fr_2.1fr_1fr_1.1fr_1.2fr] items-center gap-4 border-b border-line/60 px-5 py-3.5 last:border-0 hover:bg-[#f8fafb]">
                 <div className="min-w-0">
-                  <Link to={`/dictionary/${encodeURIComponent(w.en)}`} className="group flex items-center gap-1 font-mono text-[13px] font-semibold hover:text-blueprint">
+                  <Link to={`/dictionary/${encodeURIComponent(w.en)}`} className="group flex items-center gap-1 font-example text-[13px] font-semibold hover:text-blueprint">
                     <span className="truncate">{w.en}</span><ArrowUpRight size={12} className="shrink-0 text-silver group-hover:text-blueprint" />
                   </Link>
                   <div className="mt-0.5 text-[10px] text-muted">{w.pos} {rec.mastered && <span className="ml-2 text-blueprint">● 已掌握</span>}</div>
                 </div>
-                <div className="truncate font-mono text-[11px] text-slateink">{w.ipaUk || '—'}{w.ipaUs && <span className="ml-1 text-muted">/ {w.ipaUs}</span>}</div>
+                <div className="truncate font-ipa text-[11px] text-slateink">{displayIpa(w)}</div>
                 <div className="truncate text-[12px] text-slateink">{w.cn}</div>
                 <div className="truncate text-[11px] text-muted">{CATEGORY_MAP[w.category].code} · {CATEGORY_MAP[w.category].cn}</div>
                 <DifficultyBadge level={w.difficulty} />
                 <div className="flex items-center justify-end gap-1.5">
                   <SpeakButton text={w.en} compact />
-                  <button type="button" onClick={() => toggleFavorite(w.en)} className={`flex h-9 w-9 items-center justify-center border ${rec.favorite ? 'border-ochre bg-[#f9f3ea] text-ochre' : 'border-line text-muted hover:border-ink'}`} title="收藏"><Star size={15} fill={rec.favorite ? 'currentColor' : 'none'} /></button>
-                  <button type="button" onClick={() => setMastered(w.en, !rec.mastered)} className={`flex h-9 w-9 items-center justify-center border ${rec.mastered ? 'border-blueprint bg-blueprint text-white' : 'border-line text-muted hover:border-ink'}`} title="掌握状态"><Check size={15} /></button>
+                  <button type="button" onClick={() => toggleFavorite(w.en)} className={`flex h-11 w-11 items-center justify-center border lg:h-9 lg:w-9 ${rec.favorite ? 'border-ochre bg-[#f9f3ea] text-ochre' : 'border-line text-muted hover:border-ink'}`} title="收藏"><Star size={15} fill={rec.favorite ? 'currentColor' : 'none'} /></button>
+                  <button type="button" onClick={() => setMastered(w.en, !rec.mastered)} className={`flex h-11 w-11 items-center justify-center border lg:h-9 lg:w-9 ${rec.mastered ? 'border-blueprint bg-blueprint text-white' : 'border-line text-muted hover:border-ink'}`} title="掌握状态"><Check size={15} /></button>
                 </div>
               </div>
             );
@@ -128,8 +131,8 @@ export function Dictionary() {
               <div key={w.en} className="border border-line bg-white p-4">
                 <div className="flex items-start justify-between gap-3">
                   <Link to={`/dictionary/${encodeURIComponent(w.en)}`} className="min-w-0 flex-1">
-                    <div className="break-words font-mono text-sm font-semibold">{w.en}</div>
-                    <div className="mt-1 font-mono text-[11px] text-muted">{w.ipaUk}</div>
+                    <div className="break-words font-example text-sm font-semibold">{w.en}</div>
+                    <div className="mt-1 font-ipa text-[11px] text-muted">{displayIpa(w)}</div>
                   </Link>
                   <SpeakButton text={w.en} compact />
                 </div>
@@ -137,8 +140,8 @@ export function Dictionary() {
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2"><span className="text-[11px] text-muted">{CATEGORY_MAP[w.category].cn}</span><DifficultyBadge level={w.difficulty} /></div>
                   <div className="flex items-center gap-2">
-                    <button type="button" onClick={() => toggleFavorite(w.en)} className={`flex h-9 w-9 items-center justify-center border ${rec.favorite ? 'border-ochre text-ochre' : 'border-line text-muted'}`} aria-label="收藏"><Star size={15} fill={rec.favorite ? 'currentColor' : 'none'} /></button>
-                    <Link to={`/dictionary/${encodeURIComponent(w.en)}`} className="flex h-9 w-9 items-center justify-center border border-line text-blueprint" aria-label="详情"><ArrowUpRight size={15} /></Link>
+                    <button type="button" onClick={() => toggleFavorite(w.en)} className={`flex h-11 w-11 items-center justify-center border ${rec.favorite ? 'border-ochre text-ochre' : 'border-line text-muted'}`} aria-label="收藏"><Star size={15} fill={rec.favorite ? 'currentColor' : 'none'} /></button>
+                    <Link to={`/dictionary/${encodeURIComponent(w.en)}`} className="flex h-11 w-11 items-center justify-center border border-line text-blueprint" aria-label="详情"><ArrowUpRight size={15} /></Link>
                   </div>
                 </div>
               </div>

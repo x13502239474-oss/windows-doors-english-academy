@@ -8,7 +8,7 @@ import { vocabulary, findWord } from '../data';
 import { CATEGORIES } from '../data/categories';
 import { businessScenarios } from '../data/businessScenarios';
 import { readingMaterials } from '../data/readings';
-import { ProgressLine, SectionHeading, StatCell } from '../components/ui';
+import { PageIntro, ProgressLine, SectionHeading, StatCell } from '../components/ui';
 import { useSpeech } from '../hooks/useSpeech';
 import { addDays, todayKey, useUserStore } from '../store/UserStore';
 import type { Vocabulary } from '../types';
@@ -16,7 +16,7 @@ import type { Vocabulary } from '../types';
 type Tab = 'overview' | 'wrong' | 'favorites' | 'data' | 'voice';
 const TABS: { key: Tab; label: string }[] = [
   { key: 'overview', label: '学习概览' }, { key: 'wrong', label: '错题本' },
-  { key: 'favorites', label: '收藏夹' }, { key: 'data', label: '数据备份' }, { key: 'voice', label: '发音设置' },
+  { key: 'favorites', label: '收藏夹' }, { key: 'data', label: '数据备份' }, { key: 'voice', label: '美式语音' },
 ];
 
 function DailyChart({ stats }: { stats: Record<string, number> }) {
@@ -49,7 +49,7 @@ export function Progress() {
   const paramTab = params.get('tab') as Tab | null;
   const tab: Tab = TABS.some((t) => t.key === paramTab) ? paramTab! : 'overview';
   const setTab = (t: Tab) => { const n = new URLSearchParams(params); if (t === 'overview') n.delete('tab'); else n.set('tab', t); setParams(n); };
-  const { voices, supported } = useSpeech(data.voiceURI);
+  const { voices, supported, speak, error: speechError, hasUsVoice } = useSpeech(data.voiceURI);
   const [message, setMessage] = useState('');
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
   const [resetArmed, setResetArmed] = useState(false);
@@ -98,29 +98,31 @@ export function Progress() {
 
   return (
     <div>
-      <div className="border-b border-line bg-white">
-        <div className="mx-auto max-w-[1320px] px-5 py-10 md:px-10 md:py-14">
-          <div className="label-mono text-blueprint">07 / LEARNING ARCHIVE</div>
-          <h1 className="mt-3 font-editorial text-[36px] tracking-tight md:text-[52px]">Progress &amp; Data</h1>
-          <p className="mt-3 text-sm text-slateink">学习档案 / 你的全部学习数据都保存在这台设备的浏览器中，可随时导出备份或迁移到其他设备。</p>
-          <div className="mt-8 grid grid-cols-2 gap-y-7 border-y border-line py-7 md:grid-cols-4">
-            <StatCell value={learned.length} label="累计学习词汇" note="Words studied" />
-            <StatCell value={mastered} label="已掌握词汇" note="Mastered" accent />
-            <StatCell value={due.length} label="待复习词汇" note="Due today" />
-            <StatCell value={data.streak} label="连续学习天数" note="Day streak" />
-          </div>
-          <div className="mt-6 grid grid-cols-2 gap-4 text-xs md:grid-cols-4">
-            <div className="flex items-center gap-2"><Star size={15} className="text-ochre" /> 收藏词汇 {favorites.length}</div>
-            <div className="flex items-center gap-2"><AlertTriangle size={15} className="text-[#a35644]" /> 累计答错 {totalWrong}</div>
-            <div className="flex items-center gap-2"><Check size={15} className="text-blueprint" /> 测试正确率 {accuracy}%</div>
-            <div className="flex items-center gap-2"><Flame size={15} className="text-ochre" /> 今日学习 {data.dailyStats[today] ?? 0}</div>
-          </div>
+      <PageIntro kicker="07 / LEARNING ARCHIVE" title="Progress & Data" cn="学习档案与数据"
+        description="你的全部学习数据都保存在这台设备的浏览器中，可随时导出备份或迁移到其他设备。"
+        right={<div className="hidden text-right sm:block"><div className="label-mono text-muted">TODAY</div><div className="editorial-num mt-1 text-4xl text-blueprint">{data.dailyStats[today] ?? 0}</div><div className="mt-1 text-[10px] text-muted">今日学习量</div></div>} />
+
+      <div className="mx-auto max-w-[1320px] px-5 pt-7 md:px-10">
+        <div className="grid grid-cols-2 gap-y-7 border-y border-line py-7 md:grid-cols-4">
+          <StatCell value={learned.length} label="累计学习词汇" note="Words studied" />
+          <StatCell value={mastered} label="已掌握词汇" note="Mastered" accent />
+          <StatCell value={due.length} label="待复习词汇" note="Due today" />
+          <StatCell value={data.streak} label="连续学习天数" note="Day streak" />
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-4 text-xs md:grid-cols-4">
+          <div className="flex items-center gap-2"><Star size={15} className="text-ochre" /> 收藏词汇 {favorites.length}</div>
+          <div className="flex items-center gap-2"><AlertTriangle size={15} className="text-[#a35644]" /> 累计答错 {totalWrong}</div>
+          <div className="flex items-center gap-2"><Check size={15} className="text-blueprint" /> 测试正确率 {accuracy}%</div>
+          <div className="flex items-center gap-2"><Flame size={15} className="text-ochre" /> 今日学习 {data.dailyStats[today] ?? 0}</div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1320px] px-5 py-10 md:px-10">
-        <div className="no-scrollbar flex gap-2 overflow-x-auto border-b border-line pb-3">
-          {TABS.map((t) => <button key={t.key} type="button" className={`chip ${tab === t.key ? 'active' : ''}`} onClick={() => setTab(t.key)}>{t.label}</button>)}
+      <div className="mx-auto max-w-[1320px] px-5 py-7 md:px-10 md:py-10">
+        <div className="relative">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto border-b border-line pb-3 pr-8">
+            {TABS.map((t) => <button key={t.key} type="button" className={`chip shrink-0 ${tab === t.key ? 'active' : ''}`} onClick={() => setTab(t.key)}>{t.label}</button>)}
+          </div>
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-bone to-transparent sm:hidden" aria-hidden="true" />
         </div>
 
         {tab === 'overview' && (
@@ -201,7 +203,7 @@ export function Progress() {
                 {sentenceFavorites.length ? sentenceFavorites.map((f) => (
                   <div key={f.fid} className="border-b border-line/60 px-4 py-3 last:border-0">
                     <div className="flex items-start justify-between gap-3">
-                      <p className="font-mono text-xs font-semibold leading-6 text-blueprint">{f.en}</p>
+                      <p className="font-example text-xs font-semibold leading-6 text-blueprint">{f.en}</p>
                       <button type="button" className="p-1 text-ochre" onClick={() => toggleSentence(f.fid)} title="取消收藏"><X size={14} /></button>
                     </div>
                     <p className="mt-1 text-[11px] text-slateink">{f.cn}</p>
@@ -264,25 +266,24 @@ export function Progress() {
 
         {tab === 'voice' && (
           <div className="mt-8 max-w-2xl">
-            <SectionHeading index="09" en="Pronunciation settings" cn="发音设置" />
-            <div className="border border-line bg-white p-6">
+            <SectionHeading index="09" en="American pronunciation" cn="美式语音" />
+            <div className="border border-line bg-paper p-6">
               {!supported ? <p className="text-sm text-[#a35644]">当前浏览器不支持语音合成 API，请使用最新版 Chrome、Edge 或 Safari。</p> : <>
-                <p className="text-xs leading-6 text-slateink">平台优先使用浏览器内置英语语音。你可以选择系统已安装的英语语音；选择会对英式与美式发音同时生效，未指定时自动按口音匹配。</p>
-                <select className="field mt-5" value={data.voiceURI} onChange={(e) => setVoiceURI(e.target.value)}>
+                <div className="flex items-start gap-3 border-l-2 border-blueprint bg-blueprintlight px-4 py-3">
+                  <Volume2 size={17} className="mt-0.5 shrink-0 text-blueprint" />
+                  <p className="text-xs leading-6 text-slateink">全站固定使用美式英语（en-US）语音。这里只列出系统已安装的 en-US 语音，可任选一个或保持自动选择。</p>
+                </div>
+                <select className="field mt-5" value={data.voiceURI} onChange={(e) => setVoiceURI(e.target.value)} disabled={!hasUsVoice}>
                   <option value="">自动选择（推荐）</option>
                   {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang}</option>)}
                 </select>
-                <div className="mt-5 flex items-center gap-3">
-                  <button type="button" onClick={() => {
-                    if (!('speechSynthesis' in window)) return;
-                    const u = new SpeechSynthesisUtterance('Thermal break profile improves the thermal insulation of an aluminium window.');
-                    u.lang = 'en-GB'; u.rate = 0.9;
-                    const v = window.speechSynthesis.getVoices().find((x) => x.voiceURI === data.voiceURI);
-                    if (v) u.voice = v;
-                    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
-                  }} className="btn-outline"><Volume2 size={16} /> 试听一句专业英语</button>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <button type="button" onClick={() => speak('Thermal break profile improves the thermal insulation of an aluminium window.')} className="btn-outline"><Volume2 size={16} /> 试听一句专业英语</button>
+                  <span className="text-[11px] text-muted">语速约 0.92×，可重复播放</span>
                 </div>
-                {voices.length === 0 && <p className="mt-4 text-[11px] text-muted">浏览器尚未加载语音列表。稍后刷新页面，或在系统中安装英语语音包。</p>}
+                {speechError && <p className="mt-4 border-l-2 border-[#a35644] bg-[#fdf6f4] px-3 py-2 text-[11px] leading-5 text-[#8b4031]">{speechError}</p>}
+                {!hasUsVoice && <p className="mt-4 text-[11px] leading-6 text-[#8b4031]">未检测到 en-US 语音。系统不会改用其他口音的语言包；请在操作系统中安装美式英语语音后刷新页面。</p>}
+                {voices.length === 0 && <p className="mt-4 text-[11px] text-muted">浏览器尚未加载语音列表。稍后刷新页面，或在系统中安装美式英语语音包。</p>}
               </>}
             </div>
           </div>

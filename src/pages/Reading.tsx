@@ -96,7 +96,7 @@ export function ReadingPage() {
       </div>
 
       {activeTerm && (
-        <div className="sticky top-14 z-30 border-b border-blueprint bg-[#eef4f9] px-5 py-3 md:top-[70px]">
+        <div className="sticky top-[58px] z-30 border-b border-blueprint bg-[#eef4f9] px-5 py-3 lg:top-[72px]">
           <div className="mx-auto flex max-w-[1000px] flex-wrap items-center gap-3">
             <span className="font-mono text-sm font-semibold text-blueprint">{activeTerm.term}</span>
             <span className="text-sm text-slateink">{activeTerm.gloss}</span>
@@ -129,7 +129,7 @@ export function ReadingPage() {
               {material.keySentences.map((s, i) => (
                 <div key={i} className="border border-line bg-[#fafbfc] p-4">
                   <div className="flex items-start justify-between gap-3">
-                    <p className="font-editorial text-[15px] leading-7">{s.en}</p><SpeakButton text={s.en} compact />
+                    <p className="font-example text-[15px] leading-7">{s.en}</p><SpeakButton text={s.en} compact />
                   </div>
                   <p className="mt-2 text-xs text-slateink">{s.cn}</p>
                   <p className="mt-2 border-l-2 border-blueprint pl-3 text-[11px] leading-6 text-muted">{s.note}</p>

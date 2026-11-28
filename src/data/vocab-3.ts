@@ -6,7 +6,6 @@ export const vocab3: Vocabulary[] = [
   // ---------------------------------------------------------------------------
   {
     en: 'Cutting',
-    ipaUk: '/ˈkʌtɪŋ/',
     ipaUs: '/ˈkʌtɪŋ/',
     pos: 'n.',
     cn: '切割；下料',
@@ -20,7 +19,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Drilling',
-    ipaUk: '/ˈdrɪlɪŋ/',
     ipaUs: '/ˈdrɪlɪŋ/',
     pos: 'n.',
     cn: '钻孔',
@@ -34,7 +32,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Milling',
-    ipaUk: '/ˈmɪlɪŋ/',
     ipaUs: '/ˈmɪlɪŋ/',
     pos: 'n.',
     cn: '铣削',
@@ -48,7 +45,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Welding',
-    ipaUk: '/ˈweldɪŋ/',
     ipaUs: '/ˈweldɪŋ/',
     pos: 'n.',
     cn: '焊接',
@@ -62,7 +58,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Extrusion',
-    ipaUk: '/ɪkˈstruːʒən/',
     ipaUs: '/ɪkˈstruːʒən/',
     pos: 'n.',
     cn: '挤压；挤出',
@@ -76,7 +71,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Assembly',
-    ipaUk: '/əˈsembli/',
     ipaUs: '/əˈsembli/',
     pos: 'n.',
     cn: '组装；装配',
@@ -90,7 +84,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Fabrication',
-    ipaUk: '/ˌfæbrɪˈkeɪʃən/',
     ipaUs: '/ˌfæbrɪˈkeɪʃən/',
     pos: 'n.',
     cn: '制造；加工',
@@ -104,7 +97,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Machining',
-    ipaUk: '/məˈʃiːnɪŋ/',
     ipaUs: '/məˈʃiːnɪŋ/',
     pos: 'n.',
     cn: '机械加工',
@@ -118,7 +110,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Anodizing',
-    ipaUk: '/ˈænədaɪzɪŋ/',
     ipaUs: '/ˈænədaɪzɪŋ/',
     pos: 'n.',
     cn: '阳极氧化',
@@ -132,7 +123,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Polishing',
-    ipaUk: '/ˈpɒlɪʃɪŋ/',
     ipaUs: '/ˈpɑːlɪʃɪŋ/',
     pos: 'n.',
     cn: '抛光',
@@ -146,7 +136,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Grinding',
-    ipaUk: '/ˈɡraɪndɪŋ/',
     ipaUs: '/ˈɡraɪndɪŋ/',
     pos: 'n.',
     cn: '打磨；研磨',
@@ -160,7 +149,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Punching',
-    ipaUk: '/ˈpʌntʃɪŋ/',
     ipaUs: '/ˈpʌntʃɪŋ/',
     pos: 'n.',
     cn: '冲孔',
@@ -174,7 +162,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Bending',
-    ipaUk: '/ˈbendɪŋ/',
     ipaUs: '/ˈbendɪŋ/',
     pos: 'n.',
     cn: '折弯',
@@ -188,7 +175,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Sawing',
-    ipaUk: '/ˈsɔːɪŋ/',
     ipaUs: '/ˈsɔːɪŋ/',
     pos: 'n.',
     cn: '锯切',
@@ -202,7 +188,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Sealing',
-    ipaUk: '/ˈsiːlɪŋ/',
     ipaUs: '/ˈsiːlɪŋ/',
     pos: 'n.',
     cn: '密封',
@@ -216,7 +201,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Quality Control',
-    ipaUk: '/ˈkwɒləti kənˈtrəʊl/',
     ipaUs: '/ˈkwɑːləti kənˈtroʊl/',
     pos: 'phrase',
     cn: '质量控制',
@@ -230,7 +214,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Production Line',
-    ipaUk: '/prəˈdʌkʃən laɪn/',
     ipaUs: '/prəˈdʌkʃən laɪn/',
     pos: 'phrase',
     cn: '生产线',
@@ -244,7 +227,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Cutting List',
-    ipaUk: '/ˈkʌtɪŋ lɪst/',
     ipaUs: '/ˈkʌtɪŋ lɪst/',
     pos: 'phrase',
     cn: '下料清单',
@@ -258,7 +240,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Assembly Drawing',
-    ipaUk: '/əˈsembli ˈdrɔːɪŋ/',
     ipaUs: '/əˈsembli ˈdrɔːɪŋ/',
     pos: 'phrase',
     cn: '装配图',
@@ -272,7 +253,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'CNC Machining',
-    ipaUk: '/ˌsiː en ˈsiː məˈʃiːnɪŋ/',
     ipaUs: '/ˌsiː en ˈsiː məˈʃiːnɪŋ/',
     pos: 'phrase',
     cn: '数控加工',
@@ -286,7 +266,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Notching',
-    ipaUk: '/ˈnɒtʃɪŋ/',
     ipaUs: '/ˈnɑːtʃɪŋ/',
     pos: 'n.',
     cn: '开槽；冲缺口',
@@ -300,7 +279,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Deburring',
-    ipaUk: '/ˌdiːˈbɜːrɪŋ/',
     ipaUs: '/ˌdiːˈbɜːrɪŋ/',
     pos: 'n.',
     cn: '去毛刺',
@@ -314,7 +292,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Surface Treatment',
-    ipaUk: '/ˈsɜːfɪs ˈtriːtmənt/',
     ipaUs: '/ˈsɜːrfɪs ˈtriːtmənt/',
     pos: 'phrase',
     cn: '表面处理',
@@ -328,7 +305,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Mitre Cutting',
-    ipaUk: '/ˈmaɪtə ˈkʌtɪŋ/',
     ipaUs: '/ˈmaɪtər ˈkʌtɪŋ/',
     pos: 'phrase',
     cn: '斜切',
@@ -342,7 +318,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Double Head Saw',
-    ipaUk: '/ˈdʌbəl hed sɔː/',
     ipaUs: '/ˈdʌbəl hed sɔː/',
     pos: 'phrase',
     cn: '双头锯',
@@ -356,7 +331,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Corner Welding',
-    ipaUk: '/ˈkɔːnə ˈweldɪŋ/',
     ipaUs: '/ˈkɔːrnər ˈweldɪŋ/',
     pos: 'phrase',
     cn: '角部焊接',
@@ -370,7 +344,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Four Point Welding',
-    ipaUk: '/fɔː pɔɪnt ˈweldɪŋ/',
     ipaUs: '/fɔːr pɔɪnt ˈweldɪŋ/',
     pos: 'phrase',
     cn: '四点焊接',
@@ -384,7 +357,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Seam Welding',
-    ipaUk: '/siːm ˈweldɪŋ/',
     ipaUs: '/siːm ˈweldɪŋ/',
     pos: 'phrase',
     cn: '缝焊',
@@ -398,7 +370,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Welding Bead',
-    ipaUk: '/ˈweldɪŋ biːd/',
     ipaUs: '/ˈweldɪŋ biːd/',
     pos: 'phrase',
     cn: '焊缝；焊道',
@@ -412,7 +383,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Corner Cleaning',
-    ipaUk: '/ˈkɔːnə ˈkliːnɪŋ/',
     ipaUs: '/ˈkɔːrnər ˈkliːnɪŋ/',
     pos: 'phrase',
     cn: '角部清理',
@@ -426,7 +396,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Corner Crimping',
-    ipaUk: '/ˈkɔːnə ˈkrɪmpɪŋ/',
     ipaUs: '/ˈkɔːrnər ˈkrɪmpɪŋ/',
     pos: 'phrase',
     cn: '角部压接',
@@ -440,7 +409,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Work Order',
-    ipaUk: '/wɜːk ˈɔːdə/',
     ipaUs: '/wɜːrk ˈɔːrdər/',
     pos: 'phrase',
     cn: '工单',
@@ -454,7 +422,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Batch Production',
-    ipaUk: '/bætʃ prəˈdʌkʃən/',
     ipaUs: '/bætʃ prəˈdʌkʃən/',
     pos: 'phrase',
     cn: '批量生产',
@@ -468,7 +435,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Mass Production',
-    ipaUk: '/mæs prəˈdʌkʃən/',
     ipaUs: '/mæs prəˈdʌkʃən/',
     pos: 'phrase',
     cn: '大规模生产',
@@ -482,7 +448,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Prototype',
-    ipaUk: '/ˈprəʊtətaɪp/',
     ipaUs: '/ˈproʊtətaɪp/',
     pos: 'n.',
     cn: '原型；样机',
@@ -496,7 +461,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Sample Making',
-    ipaUk: '/ˈsɑːmpəl ˈmeɪkɪŋ/',
     ipaUs: '/ˈsæmpəl ˈmeɪkɪŋ/',
     pos: 'phrase',
     cn: '打样',
@@ -510,7 +474,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Tooling',
-    ipaUk: '/ˈtuːlɪŋ/',
     ipaUs: '/ˈtuːlɪŋ/',
     pos: 'n.',
     cn: '工装；模具',
@@ -524,7 +487,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Fixture',
-    ipaUk: '/ˈfɪkstʃə/',
     ipaUs: '/ˈfɪkstʃər/',
     pos: 'n.',
     cn: '夹具',
@@ -538,7 +500,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Jig',
-    ipaUk: '/dʒɪɡ/',
     ipaUs: '/dʒɪɡ/',
     pos: 'n.',
     cn: '工装夹具；钻模',
@@ -552,7 +513,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Spray Booth',
-    ipaUk: '/spreɪ buːθ/',
     ipaUs: '/spreɪ buːθ/',
     pos: 'phrase',
     cn: '喷漆房',
@@ -566,7 +526,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Curing Oven',
-    ipaUk: '/ˈkjʊərɪŋ ˈʌvən/',
     ipaUs: '/ˈkjʊrɪŋ ˈʌvən/',
     pos: 'phrase',
     cn: '固化炉',
@@ -580,7 +539,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Conveyor',
-    ipaUk: '/kənˈveɪə/',
     ipaUs: '/kənˈveɪər/',
     pos: 'n.',
     cn: '传送带；输送机',
@@ -594,7 +552,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Scrap Rate',
-    ipaUk: '/skræp reɪt/',
     ipaUs: '/skræp reɪt/',
     pos: 'phrase',
     cn: '废品率',
@@ -608,7 +565,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Production Capacity',
-    ipaUk: '/prəˈdʌkʃən kəˈpæsəti/',
     ipaUs: '/prəˈdʌkʃən kəˈpæsəti/',
     pos: 'phrase',
     cn: '产能',
@@ -626,7 +582,6 @@ export const vocab3: Vocabulary[] = [
   // ---------------------------------------------------------------------------
   {
     en: 'Installation',
-    ipaUk: '/ˌɪnstəˈleɪʃən/',
     ipaUs: '/ˌɪnstəˈleɪʃən/',
     pos: 'n.',
     cn: '安装',
@@ -640,7 +595,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Installer',
-    ipaUk: '/ɪnˈstɔːlə/',
     ipaUs: '/ɪnˈstɔːlər/',
     pos: 'n.',
     cn: '安装工',
@@ -654,7 +608,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Window Opening',
-    ipaUk: '/ˈwɪndəʊ ˈəʊpənɪŋ/',
     ipaUs: '/ˈwɪndoʊ ˈoʊpənɪŋ/',
     pos: 'phrase',
     cn: '窗洞口',
@@ -668,7 +621,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Wall Opening',
-    ipaUk: '/wɔːl ˈəʊpənɪŋ/',
     ipaUs: '/wɔːl ˈoʊpənɪŋ/',
     pos: 'phrase',
     cn: '墙洞口',
@@ -682,7 +634,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Window Sill',
-    ipaUk: '/ˈwɪndəʊ sɪl/',
     ipaUs: '/ˈwɪndoʊ sɪl/',
     pos: 'phrase',
     cn: '窗台',
@@ -696,7 +647,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Threshold',
-    ipaUk: '/ˈθreʃhəʊld/',
     ipaUs: '/ˈθreʃhoʊld/',
     pos: 'n.',
     cn: '门槛',
@@ -710,7 +660,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Frame Fixing',
-    ipaUk: '/freɪm ˈfɪksɪŋ/',
     ipaUs: '/freɪm ˈfɪksɪŋ/',
     pos: 'phrase',
     cn: '框架固定',
@@ -724,7 +673,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Alignment',
-    ipaUk: '/əˈlaɪnmənt/',
     ipaUs: '/əˈlaɪnmənt/',
     pos: 'n.',
     cn: '对中；找正',
@@ -738,7 +686,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Level',
-    ipaUk: '/ˈlevəl/',
     ipaUs: '/ˈlevəl/',
     pos: 'n. / adj.',
     cn: '水平；找平',
@@ -752,7 +699,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Plumb',
-    ipaUk: '/plʌm/',
     ipaUs: '/plʌm/',
     pos: 'adj. / n.',
     cn: '垂直；铅垂',
@@ -766,7 +712,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Expansion Joint',
-    ipaUk: '/ɪkˈspænʃən dʒɔɪnt/',
     ipaUs: '/ɪkˈspænʃən dʒɔɪnt/',
     pos: 'phrase',
     cn: '伸缩缝',
@@ -780,7 +725,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Waterproofing',
-    ipaUk: '/ˈwɔːtəpruːfɪŋ/',
     ipaUs: '/ˈwɔːtərpruːfɪŋ/',
     pos: 'n.',
     cn: '防水',
@@ -794,7 +738,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Caulking',
-    ipaUk: '/ˈkɔːkɪŋ/',
     ipaUs: '/ˈkɔːkɪŋ/',
     pos: 'n.',
     cn: '填缝；打胶',
@@ -808,7 +751,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Foam Filling',
-    ipaUk: '/fəʊm ˈfɪlɪŋ/',
     ipaUs: '/foʊm ˈfɪlɪŋ/',
     pos: 'phrase',
     cn: '发泡填充',
@@ -822,7 +764,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Polyurethane Foam',
-    ipaUk: '/ˌpɒliˈjʊərɪθeɪn fəʊm/',
     ipaUs: '/ˌpɑːliˈjʊrəθeɪn foʊm/',
     pos: 'phrase',
     cn: '聚氨酯泡沫',
@@ -836,7 +777,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Anchor Bolt',
-    ipaUk: '/ˈæŋkə bəʊlt/',
     ipaUs: '/ˈæŋkər boʊlt/',
     pos: 'phrase',
     cn: '膨胀螺栓；锚栓',
@@ -850,7 +790,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Fixing Bracket',
-    ipaUk: '/ˈfɪksɪŋ ˈbrækɪt/',
     ipaUs: '/ˈfɪksɪŋ ˈbrækɪt/',
     pos: 'phrase',
     cn: '固定支架',
@@ -864,7 +803,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Installation Gap',
-    ipaUk: '/ˌɪnstəˈleɪʃən ɡæp/',
     ipaUs: '/ˌɪnstəˈleɪʃən ɡæp/',
     pos: 'phrase',
     cn: '安装缝隙',
@@ -878,7 +816,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Drainage',
-    ipaUk: '/ˈdreɪnɪdʒ/',
     ipaUs: '/ˈdreɪnɪdʒ/',
     pos: 'n.',
     cn: '排水',
@@ -892,7 +829,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Site Measurement',
-    ipaUk: '/saɪt ˈmeʒəmənt/',
     ipaUs: '/saɪt ˈmeʒərmənt/',
     pos: 'phrase',
     cn: '现场测量',
@@ -906,7 +842,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Installation Guide',
-    ipaUk: '/ˌɪnstəˈleɪʃən ɡaɪd/',
     ipaUs: '/ˌɪnstəˈleɪʃən ɡaɪd/',
     pos: 'phrase',
     cn: '安装指南',
@@ -920,7 +855,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Shimming',
-    ipaUk: '/ˈʃɪmɪŋ/',
     ipaUs: '/ˈʃɪmɪŋ/',
     pos: 'n.',
     cn: '垫片调整；垫平',
@@ -934,7 +868,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Flashing',
-    ipaUk: '/ˈflæʃɪŋ/',
     ipaUs: '/ˈflæʃɪŋ/',
     pos: 'n.',
     cn: '泛水；防水卷材',
@@ -948,7 +881,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Backer Rod',
-    ipaUk: '/ˈbækə rɒd/',
     ipaUs: '/ˈbækər rɑːd/',
     pos: 'phrase',
     cn: '泡沫衬棒；背衬棒',
@@ -962,7 +894,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Rough Opening',
-    ipaUk: '/rʌf ˈəʊpənɪŋ/',
     ipaUs: '/rʌf ˈoʊpənɪŋ/',
     pos: 'phrase',
     cn: '毛洞口；粗洞口',
@@ -976,7 +907,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Finished Opening',
-    ipaUk: '/ˈfɪnɪʃt ˈəʊpənɪŋ/',
     ipaUs: '/ˈfɪnɪʃt ˈoʊpənɪŋ/',
     pos: 'phrase',
     cn: '精洞口；成品洞口',
@@ -990,7 +920,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Site Survey',
-    ipaUk: '/saɪt ˈsɜːveɪ/',
     ipaUs: '/saɪt ˈsɜːrveɪ/',
     pos: 'phrase',
     cn: '现场勘察',
@@ -1004,7 +933,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Taking Measurements',
-    ipaUk: '/ˈteɪkɪŋ ˈmeʒəmənts/',
     ipaUs: '/ˈteɪkɪŋ ˈmeʒərmənts/',
     pos: 'phrase',
     cn: '量尺',
@@ -1018,7 +946,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Diagonal Measurement',
-    ipaUk: '/daɪˈæɡənəl ˈmeʒəmənt/',
     ipaUs: '/daɪˈæɡənəl ˈmeʒərmənt/',
     pos: 'phrase',
     cn: '对角线测量',
@@ -1032,7 +959,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Square',
-    ipaUk: '/skweə/',
     ipaUs: '/skwer/',
     pos: 'adj. / n.',
     cn: '方正；直角',
@@ -1046,7 +972,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Shim',
-    ipaUk: '/ʃɪm/',
     ipaUs: '/ʃɪm/',
     pos: 'n.',
     cn: '垫片；楔片',
@@ -1060,7 +985,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Wedge',
-    ipaUk: '/wedʒ/',
     ipaUs: '/wedʒ/',
     pos: 'n.',
     cn: '楔子',
@@ -1074,7 +998,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Fixing Point',
-    ipaUk: '/ˈfɪksɪŋ pɔɪnt/',
     ipaUs: '/ˈfɪksɪŋ pɔɪnt/',
     pos: 'phrase',
     cn: '固定点',
@@ -1088,7 +1011,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Expansion Anchor',
-    ipaUk: '/ɪkˈspænʃən ˈæŋkə/',
     ipaUs: '/ɪkˈspænʃən ˈæŋkər/',
     pos: 'phrase',
     cn: '膨胀锚栓',
@@ -1102,7 +1024,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Lintel',
-    ipaUk: '/ˈlɪntəl/',
     ipaUs: '/ˈlɪntəl/',
     pos: 'n.',
     cn: '过梁',
@@ -1116,7 +1037,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Sill Pan',
-    ipaUk: '/sɪl pæn/',
     ipaUs: '/sɪl pæn/',
     pos: 'phrase',
     cn: '窗台托盘；挡水板',
@@ -1130,7 +1050,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Drip Edge',
-    ipaUk: '/drɪp edʒ/',
     ipaUs: '/drɪp edʒ/',
     pos: 'phrase',
     cn: '滴水边',
@@ -1144,7 +1063,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Waterproof Membrane',
-    ipaUk: '/ˈwɔːtəpruːf ˈmembreɪn/',
     ipaUs: '/ˈwɔːtərpruːf ˈmembreɪn/',
     pos: 'phrase',
     cn: '防水膜',
@@ -1158,7 +1076,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Caulk Gun',
-    ipaUk: '/kɔːk ɡʌn/',
     ipaUs: '/kɔːk ɡʌn/',
     pos: 'phrase',
     cn: '胶枪',
@@ -1172,7 +1089,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Expanding Foam',
-    ipaUk: '/ɪkˈspændɪŋ fəʊm/',
     ipaUs: '/ɪkˈspændɪŋ foʊm/',
     pos: 'phrase',
     cn: '发泡胶；膨胀泡沫',
@@ -1186,7 +1102,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Drainage Hole',
-    ipaUk: '/ˈdreɪnɪdʒ həʊl/',
     ipaUs: '/ˈdreɪnɪdʒ hoʊl/',
     pos: 'phrase',
     cn: '排水孔',
@@ -1200,7 +1115,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Weep Hole',
-    ipaUk: '/wiːp həʊl/',
     ipaUs: '/wiːp hoʊl/',
     pos: 'phrase',
     cn: '泄水孔',
@@ -1214,7 +1128,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Installation Manual',
-    ipaUk: '/ˌɪnstəˈleɪʃən ˈmænjuəl/',
     ipaUs: '/ˌɪnstəˈleɪʃən ˈmænjuəl/',
     pos: 'phrase',
     cn: '安装手册',
@@ -1228,7 +1141,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Handover',
-    ipaUk: '/ˈhændəʊvə/',
     ipaUs: '/ˈhændoʊvər/',
     pos: 'n.',
     cn: '交接；验收移交',
@@ -1246,7 +1158,6 @@ export const vocab3: Vocabulary[] = [
   // ---------------------------------------------------------------------------
   {
     en: 'Dimension',
-    ipaUk: '/daɪˈmenʃən/',
     ipaUs: '/daɪˈmenʃən/',
     pos: 'n.',
     cn: '尺寸',
@@ -1260,7 +1171,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Width',
-    ipaUk: '/wɪdθ/',
     ipaUs: '/wɪdθ/',
     pos: 'n.',
     cn: '宽度',
@@ -1274,7 +1184,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Height',
-    ipaUk: '/haɪt/',
     ipaUs: '/haɪt/',
     pos: 'n.',
     cn: '高度',
@@ -1288,7 +1197,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Thickness',
-    ipaUk: '/ˈθɪknəs/',
     ipaUs: '/ˈθɪknəs/',
     pos: 'n.',
     cn: '厚度',
@@ -1302,7 +1210,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Tolerance',
-    ipaUk: '/ˈtɒlərəns/',
     ipaUs: '/ˈtɑːlərəns/',
     pos: 'n.',
     cn: '公差；允许偏差',
@@ -1316,7 +1223,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Weight',
-    ipaUk: '/weɪt/',
     ipaUs: '/weɪt/',
     pos: 'n.',
     cn: '重量',
@@ -1330,7 +1236,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Density',
-    ipaUk: '/ˈdensəti/',
     ipaUs: '/ˈdensəti/',
     pos: 'n.',
     cn: '密度',
@@ -1344,7 +1249,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Hardness',
-    ipaUk: '/ˈhɑːdnəs/',
     ipaUs: '/ˈhɑːrdnəs/',
     pos: 'n.',
     cn: '硬度',
@@ -1358,7 +1262,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Tensile Strength',
-    ipaUk: '/ˈtensɪl streŋθ/',
     ipaUs: '/ˈtensɪl streŋθ/',
     pos: 'phrase',
     cn: '抗拉强度',
@@ -1372,7 +1275,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Specification',
-    ipaUk: '/ˌspesɪfɪˈkeɪʃən/',
     ipaUs: '/ˌspesɪfɪˈkeɪʃən/',
     pos: 'n.',
     cn: '规格；技术参数',
@@ -1386,7 +1288,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Standard',
-    ipaUk: '/ˈstændəd/',
     ipaUs: '/ˈstændərd/',
     pos: 'n.',
     cn: '标准',
@@ -1400,7 +1301,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Testing',
-    ipaUk: '/ˈtestɪŋ/',
     ipaUs: '/ˈtestɪŋ/',
     pos: 'n.',
     cn: '测试',
@@ -1414,7 +1314,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Inspection',
-    ipaUk: '/ɪnˈspekʃən/',
     ipaUs: '/ɪnˈspekʃən/',
     pos: 'n.',
     cn: '检验',
@@ -1428,7 +1327,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Quality Assurance',
-    ipaUk: '/ˈkwɒləti əˈʃʊərəns/',
     ipaUs: '/ˈkwɑːləti əˈʃʊrəns/',
     pos: 'phrase',
     cn: '质量保证',
@@ -1442,7 +1340,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Air Leakage Test',
-    ipaUk: '/eə ˈliːkɪdʒ test/',
     ipaUs: '/er ˈliːkɪdʒ test/',
     pos: 'phrase',
     cn: '气密性检测',
@@ -1456,7 +1353,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Water Penetration Test',
-    ipaUk: '/ˈwɔːtə ˈpenətreɪʃən test/',
     ipaUs: '/ˈwɔːtər ˈpenətreɪʃən test/',
     pos: 'phrase',
     cn: '水密性检测',
@@ -1470,7 +1366,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Wind Pressure Test',
-    ipaUk: '/wɪnd ˈpreʃə test/',
     ipaUs: '/wɪnd ˈpreʃər test/',
     pos: 'phrase',
     cn: '抗风压检测',
@@ -1484,7 +1379,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Acoustic Test',
-    ipaUk: '/əˈkuːstɪk test/',
     ipaUs: '/əˈkuːstɪk test/',
     pos: 'phrase',
     cn: '隔声检测',
@@ -1498,7 +1392,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Thermal Test',
-    ipaUk: '/ˈθɜːməl test/',
     ipaUs: '/ˈθɜːrməl test/',
     pos: 'phrase',
     cn: '热工性能检测',
@@ -1512,7 +1405,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Impact Resistance',
-    ipaUk: '/ˈɪmpækt rɪˈzɪstəns/',
     ipaUs: '/ˈɪmpækt rɪˈzɪstəns/',
     pos: 'phrase',
     cn: '抗冲击性',
@@ -1526,7 +1418,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Deflection',
-    ipaUk: '/dɪˈflekʃən/',
     ipaUs: '/dɪˈflekʃən/',
     pos: 'n.',
     cn: '挠度；变形',
@@ -1540,7 +1431,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Load Bearing Capacity',
-    ipaUk: '/ləʊd ˈbeərɪŋ kəˈpæsəti/',
     ipaUs: '/loʊd ˈberɪŋ kəˈpæsəti/',
     pos: 'phrase',
     cn: '承载能力',
@@ -1554,7 +1444,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Dimensional Accuracy',
-    ipaUk: '/daɪˈmenʃənəl ˈækjərəsi/',
     ipaUs: '/daɪˈmenʃənəl ˈækjərəsi/',
     pos: 'phrase',
     cn: '尺寸精度',
@@ -1568,7 +1457,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Overall Dimension',
-    ipaUk: '/ˈəʊvərɔːl daɪˈmenʃən/',
     ipaUs: '/ˈoʊvərɔːl daɪˈmenʃən/',
     pos: 'phrase',
     cn: '外形尺寸',
@@ -1582,7 +1470,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Nominal Size',
-    ipaUk: '/ˈnɒmɪnəl saɪz/',
     ipaUs: '/ˈnɑːmɪnəl saɪz/',
     pos: 'phrase',
     cn: '公称尺寸',
@@ -1596,7 +1483,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Clear Opening',
-    ipaUk: '/klɪə ˈəʊpənɪŋ/',
     ipaUs: '/klɪr ˈoʊpənɪŋ/',
     pos: 'phrase',
     cn: '净开口；有效开口',
@@ -1610,7 +1496,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Sightline',
-    ipaUk: '/ˈsaɪtlaɪn/',
     ipaUs: '/ˈsaɪtlaɪn/',
     pos: 'n.',
     cn: '可视线；视线',
@@ -1624,7 +1509,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Face Width',
-    ipaUk: '/feɪs wɪdθ/',
     ipaUs: '/feɪs wɪdθ/',
     pos: 'phrase',
     cn: '面宽',
@@ -1638,7 +1522,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Depth',
-    ipaUk: '/depθ/',
     ipaUs: '/depθ/',
     pos: 'n.',
     cn: '深度',
@@ -1652,7 +1535,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Dimensional Tolerance',
-    ipaUk: '/daɪˈmenʃənəl ˈtɒlərəns/',
     ipaUs: '/daɪˈmenʃənəl ˈtɑːlərəns/',
     pos: 'phrase',
     cn: '尺寸公差',
@@ -1666,7 +1548,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Clearance',
-    ipaUk: '/ˈklɪərəns/',
     ipaUs: '/ˈklɪrəns/',
     pos: 'n.',
     cn: '间隙；净空',
@@ -1680,7 +1561,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Net Weight',
-    ipaUk: '/net weɪt/',
     ipaUs: '/net weɪt/',
     pos: 'phrase',
     cn: '净重',
@@ -1694,7 +1574,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Gross Weight',
-    ipaUk: '/ɡrəʊs weɪt/',
     ipaUs: '/ɡroʊs weɪt/',
     pos: 'phrase',
     cn: '毛重',
@@ -1708,7 +1587,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Yield Strength',
-    ipaUk: '/jiːld streŋθ/',
     ipaUs: '/jiːld streŋθ/',
     pos: 'phrase',
     cn: '屈服强度',
@@ -1722,7 +1600,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Shore Hardness',
-    ipaUk: '/ʃɔː ˈhɑːdnəs/',
     ipaUs: '/ʃɔːr ˈhɑːrdnəs/',
     pos: 'phrase',
     cn: '邵氏硬度',
@@ -1736,7 +1613,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Technical Data Sheet',
-    ipaUk: '/ˈteknɪkəl ˈdeɪtə ʃiːt/',
     ipaUs: '/ˈteknɪkəl ˈdeɪtə ʃiːt/',
     pos: 'phrase',
     cn: '技术数据表',
@@ -1750,7 +1626,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Shop Drawing',
-    ipaUk: '/ʃɒp ˈdrɔːɪŋ/',
     ipaUs: '/ʃɑːp ˈdrɔːɪŋ/',
     pos: 'phrase',
     cn: '车间施工图；加工图',
@@ -1764,7 +1639,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Bill of Materials',
-    ipaUk: '/bɪl əv məˈtɪəriəlz/',
     ipaUs: '/bɪl əv məˈtɪriəlz/',
     pos: 'phrase',
     cn: '物料清单',
@@ -1778,7 +1652,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Test Report',
-    ipaUk: '/test rɪˈpɔːt/',
     ipaUs: '/test rɪˈpɔːrt/',
     pos: 'phrase',
     cn: '检测报告',
@@ -1792,7 +1665,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Salt Spray Test',
-    ipaUk: '/sɔːlt spreɪ test/',
     ipaUs: '/sɔːlt spreɪ test/',
     pos: 'phrase',
     cn: '盐雾试验',
@@ -1806,7 +1678,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Weathering Test',
-    ipaUk: '/ˈweðərɪŋ test/',
     ipaUs: '/ˈweðərɪŋ test/',
     pos: 'phrase',
     cn: '耐候性试验',
@@ -1820,7 +1691,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Flatness',
-    ipaUk: '/ˈflætnəs/',
     ipaUs: '/ˈflætnəs/',
     pos: 'n.',
     cn: '平整度',
@@ -1834,7 +1704,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Squareness',
-    ipaUk: '/ˈskweənəs/',
     ipaUs: '/ˈskwer nəs/',
     pos: 'n.',
     cn: '方正度',
@@ -1848,7 +1717,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Color Difference',
-    ipaUk: '/ˈkʌlə ˈdɪfrəns/',
     ipaUs: '/ˈkʌlər ˈdɪfrəns/',
     pos: 'phrase',
     cn: '色差',
@@ -1862,7 +1730,6 @@ export const vocab3: Vocabulary[] = [
   },
   {
     en: 'Adhesion',
-    ipaUk: '/ədˈhiːʒən/',
     ipaUs: '/ədˈhiːʒən/',
     pos: 'n.',
     cn: '附着力',
