@@ -168,8 +168,8 @@ try {
 
   // ------------------------------------------------------------ 页面结构
   check('首页/学习页可渲染', (await bodyText()).length > 200);
-  const tabs = await evaluate(`[...document.querySelectorAll('nav[aria-label="学习方式"] a, nav[aria-label="学习方式"] button')].map(b => b.innerText.trim())`);
-  check('学习入口只保留卡片/默写/词库检索', tabs.length === 3 && tabs[0].includes('单词卡片') && tabs[1].includes('单词默写') && tabs[2].includes('词库检索'), tabs.join(' | '));
+  const tabs = await evaluate(`[...document.querySelectorAll('nav[aria-label="学习入口"] a, nav[aria-label="学习入口"] span, nav[aria-label="学习入口"] button')].map(b => b.innerText.trim())`);
+  check('顶部入口只有单词学习/词库检索', tabs.length === 2 && tabs[0].includes('单词学习') && tabs[1].includes('词库检索'), tabs.join(' | '));
   check('学习页不再使用巨型页头', await evaluate(`document.querySelectorAll('.page-intro').length === 0 && document.querySelectorAll('h1').length === 1`));
   const h1Size = await evaluate(`parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)`);
   check('页头标题收敛为工具型尺寸', h1Size <= 34, `${h1Size}px`);
@@ -179,7 +179,25 @@ try {
     return sec.querySelectorAll('button, select, input').length;
   })()`);
   check('控制条控件数量受控（<=9）', controlCount > 0 && controlCount <= 9, `${controlCount} 个控件`);
-  check('顶部不再有 8 个模式按钮', await evaluate(`document.querySelectorAll('nav[aria-label="学习方式"] button').length === 2`));
+  check('跳转输入框位于卡片下方操作区', await evaluate(`(() => {
+    const input = document.querySelector('input[aria-label="跳转到指定单词"]');
+    const card = document.querySelector('.study-card');
+    const sec = document.querySelector('section[aria-label="学习控制"]');
+    return !!input && !!card && !!sec && !sec.contains(input) && input.getBoundingClientRect().top > card.getBoundingClientRect().bottom;
+  })()`));
+  check('默写入口位于卡片下方操作区', await evaluate(`(() => {
+    const g = document.querySelector('[aria-label="学习模式"]');
+    const card = document.querySelector('.study-card');
+    const sec = document.querySelector('section[aria-label="学习控制"]');
+    return !!g && !!card && !!sec && !sec.contains(g) && g.getBoundingClientRect().top > card.getBoundingClientRect().bottom && g.innerText.includes('单词默写');
+  })()`));
+  check('配色为薄荷绿（主色 #1F7C66）', await evaluate(`(() => {
+    const probe = document.createElement('span'); probe.style.color = 'rgb(31,124,102)';
+    document.body.appendChild(probe);
+    const expected = getComputedStyle(probe).color; probe.remove();
+    const active = [...document.querySelectorAll('nav[aria-label="学习入口"] span')][0];
+    return getComputedStyle(active).color === expected;
+  })()`));
 
   // ------------------------------------------------------------ 卡片顺序
   const first = await cardWord();

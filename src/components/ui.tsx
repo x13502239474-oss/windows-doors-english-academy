@@ -30,7 +30,7 @@ export function SpeakButton({ text, label = '播放美式发音', compact = fals
 export function DifficultyBadge({ level }: { level: Difficulty }) {
   const color = level === 'beginner' ? 'border-[#8ba98b] text-[#466b46] bg-[#f2f7f2]'
     : level === 'intermediate' ? 'border-[#c2a56c] text-[#836225] bg-[#faf6ec]'
-      : 'border-[#a9b9c8] text-var-blue bg-[#eef3f8]';
+      : 'border-[#a7cbb9] text-var-blue bg-[#EBF6EF]';
   return <span className={`inline-block border px-2 py-0.5 text-[10px] font-semibold tracking-wide ${color.replace('text-var-blue', 'text-blueprint')}`}>
     {DIFFICULTY_EN[level]} · {DIFFICULTY_LABEL[level]}
   </span>;
@@ -105,7 +105,7 @@ export function RingProgress({ value, max, size = 108, label }: {
     <div className="relative inline-flex flex-col items-center" style={{ width: size }}>
       <svg viewBox="0 0 100 100" style={{ width: size, height: size }} aria-hidden="true">
         <circle cx="50" cy="50" r={r} fill="none" stroke="#e3ded4" strokeWidth="6" />
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#173B5C" strokeWidth="6"
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#1F7C66" strokeWidth="6"
           strokeLinecap="butt" strokeDasharray={c} strokeDashoffset={c * (1 - pct)}
           transform="rotate(-90 50 50)" className="transition-all duration-700" />
       </svg>

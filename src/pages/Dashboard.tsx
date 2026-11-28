@@ -71,7 +71,7 @@ export function Dashboard() {
               <div className="label-mono text-[#d5a477]">WINDOWS &amp; DOORS / PROFESSIONAL ENGLISH</div>
             </div>
             <h1 className="font-editorial text-[42px] leading-[1.02] tracking-[-0.03em] sm:text-[54px] md:text-[68px]">
-              Every opening<br /><span className="text-[#8fb4d4]">has a language.</span>
+              Every opening<br /><span className="text-[#8fd0b8]">has a language.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[14px] leading-7 text-[#c7cbc5] sm:text-[15px] sm:leading-8">
               从型材截面到中空玻璃，从气密性指标到客户询盘。把门窗行业的专业英语，变成你每天都能使用的工作语言。
@@ -158,7 +158,7 @@ export function Dashboard() {
             </div>
           </div>
 
-          <div className="border border-line bg-[#eaf0f3] p-5 md:p-6">
+          <div className="border border-line bg-[#E7F4EC] p-5 md:p-6">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="label-mono text-blueprint">Review queue / 今日待复习</div>
@@ -186,7 +186,7 @@ export function Dashboard() {
                 <Layers3 size={20} className="text-blueprint group-hover:text-white" />
               </div>
               <h3 className="mt-6 font-editorial text-3xl md:text-4xl">单词卡片</h3>
-              <p className="mt-3 max-w-sm text-xs leading-6 text-muted group-hover:text-[#c9d6df]">A—Z 顺序、随机抽取、指定单词跳转。翻面看释义，听美式发音，标记掌握与待复习。</p>
+              <p className="mt-3 max-w-sm text-xs leading-6 text-muted group-hover:text-[#a6d4bf]">A—Z 顺序、随机抽取、指定单词跳转。翻面看释义，听美式发音，标记掌握与待复习。</p>
               <div className="mt-8 flex items-center justify-between border-t border-line pt-4 text-[11px] font-semibold group-hover:border-white/20">
                 <span>{vocabulary.length} terms · 美式 IPA</span><ArrowUpRight size={16} />
               </div>
@@ -332,7 +332,7 @@ export function Dashboard() {
               </div>
               <div className="mt-8 grid gap-px bg-line sm:grid-cols-4">
                 {stages.map((s, i) => (
-                  <div key={s.en} className={`p-4 ${i <= currentStage ? 'bg-[#eaf0f3]' : 'bg-[#faf7f0]'} ${i === currentStage ? 'ring-1 ring-inset ring-blueprint' : ''}`}>
+                  <div key={s.en} className={`p-4 ${i <= currentStage ? 'bg-[#E7F4EC]' : 'bg-[#faf7f0]'} ${i === currentStage ? 'ring-1 ring-inset ring-blueprint' : ''}`}>
                     <div className={`label-mono ${i <= currentStage ? 'text-blueprint' : 'text-muted'}`}>STAGE 0{i + 1}</div>
                     <div className={`mt-2 text-sm font-semibold ${i <= currentStage ? '' : 'text-muted'}`}>{s.title}</div>
                     <div className="mt-1 text-[11px] text-muted">{s.need}+ 已掌握词</div>

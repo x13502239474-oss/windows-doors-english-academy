@@ -101,7 +101,7 @@ export function BusinessPage() {
           </div>
           <div className="grid gap-3">
             {scenario.dialogue.map((line, i) => (
-              <div key={i} className={`border p-4 ${line.speaker === 'Seller' ? 'border-line bg-white' : 'border-blueprint/25 bg-[#f6f9fb]'}`}>
+              <div key={i} className={`border p-4 ${line.speaker === 'Seller' ? 'border-line bg-white' : 'border-blueprint/25 bg-[#F0F9F4]'}`}>
                 <div className="flex items-center justify-between gap-3">
                   <span className={`label-mono ${line.speaker === 'Seller' ? 'text-muted' : 'text-blueprint'}`}>{line.speaker === 'Seller' ? 'SUPPLIER / 卖方' : 'CUSTOMER / 买方'}</span>
                   <SpeakButton text={line.en} compact />

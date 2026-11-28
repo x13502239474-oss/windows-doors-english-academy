@@ -33,7 +33,7 @@ function DailyChart({ stats }: { stats: Record<string, number> }) {
         {days.map((d, i) => {
           const h = (d.value / max) * (H - 12);
           return <g key={d.key}>
-            <rect x={i * barW + 2} y={H - h} width={barW - 4} height={Math.max(h, d.value ? 3 : 1)} fill={d.value ? (i === 29 ? '#A97B43' : '#1B4B7A') : '#e8e6e0'} />
+            <rect x={i * barW + 2} y={H - h} width={barW - 4} height={Math.max(h, d.value ? 3 : 1)} fill={d.value ? (i === 29 ? '#A97B43' : '#1F7C66') : '#e8e6e0'} />
             {i % 5 === 4 && <text x={i * barW + barW / 2} y={H + 15} fontSize="9" fontFamily="monospace" fill="#797F7B" textAnchor="middle">{d.key.slice(5)}</text>}
             <title>{d.key}: {d.value} words</title>
           </g>;
@@ -237,7 +237,7 @@ export function Progress() {
                   </label>
                   <p className="mt-3 text-[11px] leading-6 text-muted">导入前会校验数据格式。合并导入保留现有记录并补充新数据；覆盖导入需连续两次确认。</p>
                 </div>
-                {message && <div className="mt-5 border-l-2 border-blueprint bg-[#f2f6fa] px-4 py-3 text-xs text-slateink">{message}</div>}
+                {message && <div className="mt-5 border-l-2 border-blueprint bg-[#EEF8F2] px-4 py-3 text-xs text-slateink">{message}</div>}
               </div>
             </div>
             <div>

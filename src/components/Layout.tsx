@@ -150,13 +150,13 @@ function Footer() {
           </p>
         </div>
         <div>
-          <div className="label-mono mb-3 text-[#8fb4d4]">Sections</div>
+          <div className="label-mono mb-3 text-[#8fd0b8]">Sections</div>
           <div className="grid grid-cols-2 gap-2 text-xs text-[#b4bab7]">
             {NAV.map((n) => <NavLink key={n.path} to={n.path} className="hover:text-white">{n.cn}</NavLink>)}
           </div>
         </div>
         <div>
-          <div className="label-mono mb-3 text-[#8fb4d4]">Privacy</div>
+          <div className="label-mono mb-3 text-[#8fd0b8]">Privacy</div>
           <p className="text-xs leading-6 text-[#b4bab7]">无需注册 · 无第三方追踪 · 学习记录仅存于本机 LocalStorage。请在「学习档案」中定期导出备份。</p>
           <div className="mt-4 label-mono text-[9px] text-[#7d8582]">© {new Date().getFullYear()} WD ENGLISH ACADEMY</div>
         </div>

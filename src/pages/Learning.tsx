@@ -411,7 +411,7 @@ function RoundSummary({ mode, total, round, onRestart, onRedoWrong, onJump }: {
 
 // -------------------------------- studio -----------------------------------
 
-function StudyStudio({ mode, pool, scope, order, focusWord, reviewMode, onOrder, onScope, onLeaveReview }: {
+function StudyStudio({ mode, pool, scope, order, focusWord, reviewMode, onOrder, onScope, onLeaveReview, onMode }: {
   mode: StudyTab;
   pool: Vocabulary[];
   scope: CategoryKey | 'all';
@@ -421,6 +421,7 @@ function StudyStudio({ mode, pool, scope, order, focusWord, reviewMode, onOrder,
   onOrder: (order: StudyOrder) => void;
   onScope: (scope: CategoryKey | 'all') => void;
   onLeaveReview: (word: string) => void;
+  onMode: (mode: StudyTab) => void;
 }) {
   const { getRecord, recordStudy, toggleFavorite, setMastered, markReview, recordDictation } = useUserStore();
   const [deckSeed, setDeckSeed] = useState(0);
@@ -688,51 +689,6 @@ function StudyStudio({ mode, pool, scope, order, focusWord, reviewMode, onOrder,
             </div>
           </div>
 
-          <div ref={jumpWrapRef} className="relative w-full min-w-0 md:w-auto md:flex-1">
-            <form onSubmit={(e) => { e.preventDefault(); jump(jumpText); }} className="flex items-stretch gap-1.5">
-              <div className="relative min-w-0 flex-1">
-                <Search size={15} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted" />
-                <input
-                  type="text"
-                  value={jumpText}
-                  onChange={(e) => { setJumpText(e.target.value); setPanel(false); }}
-                  onKeyDown={(e) => { if (e.key === 'Escape') { setPanel(false); setCandidates([]); } }}
-                  aria-label="跳转到指定单词"
-                  placeholder="输入英文单词，如 window"
-                  className="field !min-h-11 !py-0 !pl-8 !pr-2 !text-[16px] md:!text-[13px]"
-                  autoComplete="off"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  enterKeyHint="go"
-                />
-              </div>
-              <button type="submit" className="btn-solid shrink-0 !min-h-11 !px-3 !text-[12px]">跳转</button>
-            </form>
-
-            {panel && (
-              <div ref={panelRef} className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-[38vh] overflow-y-auto border border-line bg-paper shadow-[0_18px_40px_rgba(23,26,25,.16)] sm:max-h-[52vh]">
-                <div className="flex items-center justify-between gap-2 px-3 py-2">
-                  <span className="label-mono text-muted">{candidates.length ? '匹配结果' : '无匹配'}</span>
-                  <button type="button" onClick={() => setPanel(false)} className="flex h-11 w-11 items-center justify-center text-muted" aria-label="关闭候选列表"><X size={16} /></button>
-                </div>
-                {candidates.length ? candidates.map((w) => (
-                  <button key={w.en} type="button" onClick={() => { setJumpText(''); jump(w.en); }}
-                    className="flex w-full items-center gap-3 border-t border-line/70 px-3 py-2.5 text-left hover:bg-bone">
-                    <span className="min-w-0 flex-1">
-                      <span className="block break-words font-example text-[13px] font-semibold text-ink">{w.en}</span>
-                      <span className="mt-0.5 block break-words text-[11px] leading-5 text-muted">{w.cn}</span>
-                    </span>
-                    <span className="hidden shrink-0 text-[10px] text-muted sm:block">{CATEGORY_MAP[w.category].cn}</span>
-                    <ArrowRight size={13} className="shrink-0 text-blueprint" />
-                  </button>
-                )) : (
-                  <p className="px-3 pb-3 text-xs leading-6 text-muted">
-                    未找到该单词「{jumpText.trim()}」。请检查拼写，或只输入前几个字母查看建议。
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
         </div>
 
         <div className="flex items-center gap-2 border-t border-line px-2.5 py-2 text-[11px]">
@@ -788,18 +744,83 @@ function StudyStudio({ mode, pool, scope, order, focusWord, reviewMode, onOrder,
         </div>
       )}
 
-      {/* ---------- operations ---------- */}
-      {!completed && <div className="mt-2.5 grid grid-cols-2 gap-2 sm:flex sm:items-center">
-        <button type="button" onClick={goPrev} disabled={index === 0 && !completed} aria-label="上一个单词"
-          className="btn-outline min-h-11 !px-3 !text-[12px] disabled:cursor-not-allowed disabled:opacity-40">
-          <ChevronLeft size={16} /> 上一个
-        </button>
-        <button type="button" onClick={() => advance()} aria-label={isLast ? '完成本轮' : mode === 'dictation' ? '下一题' : '下一个单词'}
-          className={`${mode === 'dictation' ? 'btn-outline' : 'btn-solid'} min-h-11 !px-3 !text-[12px]`}>
-          {isLast ? '完成本轮' : mode === 'dictation' ? '下一题' : '下一个'} <ChevronRight size={16} />
-        </button>
+      {/* ---------- jump + operations: everything below the card ---------- */}
+      {!completed && <div className="mt-2.5 border border-line bg-paper">
+        {/* jump box (candidate list opens upward so it never falls off-screen) */}
+        <div ref={jumpWrapRef} className="relative p-2.5">
+          <form onSubmit={(e) => { e.preventDefault(); jump(jumpText); }} className="flex items-stretch gap-1.5">
+            <div className="relative min-w-0 flex-1">
+              <Search size={15} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted" />
+              <input
+                type="text"
+                value={jumpText}
+                onChange={(e) => { setJumpText(e.target.value); setPanel(false); }}
+                onKeyDown={(e) => { if (e.key === 'Escape') { setPanel(false); setCandidates([]); } }}
+                aria-label="跳转到指定单词"
+                placeholder="输入英文单词，如 window"
+                className="field !min-h-11 !py-0 !pl-8 !pr-2 !text-[16px] md:!text-[13px]"
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                enterKeyHint="go"
+              />
+            </div>
+            <button type="submit" className="btn-solid shrink-0 !min-h-11 !px-3 !text-[12px]">跳转</button>
+          </form>
 
-        <div className="col-span-2 mt-0.5 grid grid-cols-4 gap-1 border-t border-line pt-2 sm:ml-auto sm:mt-0 sm:flex sm:border-0 sm:pt-0">
+          {panel && (
+            <div ref={panelRef} className="absolute bottom-[calc(100%+6px)] left-2.5 right-2.5 z-30 max-h-[38vh] overflow-y-auto border border-line bg-paper shadow-[0_18px_40px_rgba(23,26,25,.16)] sm:max-h-[52vh]">
+              <div className="flex items-center justify-between gap-2 px-3 py-2">
+                <span className="label-mono text-muted">{candidates.length ? '匹配结果' : '无匹配'}</span>
+                <button type="button" onClick={() => setPanel(false)} className="flex h-11 w-11 items-center justify-center text-muted" aria-label="关闭候选列表"><X size={16} /></button>
+              </div>
+              {candidates.length ? candidates.map((w) => (
+                <button key={w.en} type="button" onClick={() => { setJumpText(''); jump(w.en); }}
+                  className="flex w-full items-center gap-3 border-t border-line/70 px-3 py-2.5 text-left hover:bg-bone">
+                  <span className="min-w-0 flex-1">
+                    <span className="block break-words font-example text-[13px] font-semibold text-ink">{w.en}</span>
+                    <span className="mt-0.5 block break-words text-[11px] leading-5 text-muted">{w.cn}</span>
+                  </span>
+                  <span className="hidden shrink-0 text-[10px] text-muted sm:block">{CATEGORY_MAP[w.category].cn}</span>
+                  <ArrowRight size={13} className="shrink-0 text-blueprint" />
+                </button>
+              )) : (
+                <p className="px-3 pb-3 text-xs leading-6 text-muted">
+                  未找到该单词「{jumpText.trim()}」。请检查拼写，或只输入前几个字母查看建议。
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+
+        {jumpNote && <div className="border-t border-line bg-blueprintlight px-2.5 py-1.5 text-[11px] leading-5 text-slateink" role="status">{jumpNote}</div>}
+
+        {/* mode switch + navigation */}
+        <div className="grid grid-cols-2 gap-2 border-t border-line px-2.5 py-2 sm:flex sm:items-center">
+          <button type="button" onClick={goPrev} disabled={index === 0 && !completed} aria-label="上一个单词"
+            className="btn-outline min-h-11 !px-3 !text-[12px] disabled:cursor-not-allowed disabled:opacity-40">
+            <ChevronLeft size={16} /> 上一个
+          </button>
+          <button type="button" onClick={() => advance()} aria-label={isLast ? '完成本轮' : mode === 'dictation' ? '下一题' : '下一个单词'}
+            className={`${mode === 'dictation' ? 'btn-outline' : 'btn-solid'} min-h-11 !px-3 !text-[12px]`}>
+            {isLast ? '完成本轮' : mode === 'dictation' ? '下一题' : '下一个'} <ChevronRight size={16} />
+          </button>
+          <div className="col-span-2 flex items-center gap-1.5 sm:ml-2">
+            <span className="label-mono hidden shrink-0 text-muted sm:inline">方式</span>
+            <div className="inline-flex flex-1 border border-line bg-white p-0.5 sm:flex-none" role="group" aria-label="学习模式">
+              <button type="button" onClick={() => onMode('cards')} aria-pressed={mode === 'cards'}
+                className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1 px-2.5 text-[11px] font-semibold transition sm:min-h-9 ${mode === 'cards' ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`}>
+                <Layers3 size={13} /> 单词卡片
+              </button>
+              <button type="button" onClick={() => onMode('dictation')} aria-pressed={mode === 'dictation'}
+                className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1 px-2.5 text-[11px] font-semibold transition sm:min-h-9 ${mode === 'dictation' ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`}>
+                <PenLine size={13} /> 单词默写
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-4 gap-1 border-t border-line p-2.5 sm:flex sm:ml-auto">
           <button type="button" onClick={() => toggleFavorite(word.en)} aria-pressed={!!rec?.favorite}
             className={`action-btn !min-h-11 ${rec?.favorite ? '!border-ochre !bg-[#fbf3e8] !text-ochre' : ''}`}>
             <Star size={15} fill={rec?.favorite ? 'currentColor' : 'none'} /> {rec?.favorite ? '已收藏' : '收藏'}
@@ -896,7 +917,7 @@ function Quiz({ mode, pool }: { mode: PracticeMode; pool: Vocabulary[] }) {
         <span className="label-mono text-blueprint">QUESTION {String(current + 1).padStart(2, '0')} / {questions.length}</span>
         <span className="text-muted">累计正确率 {data.quizTotal ? Math.round((data.quizCorrect / data.quizTotal) * 100) : 0}%</span>
       </div>
-      <div className="mb-3 flex gap-1">{questions.map((_, i) => <div key={i} className={`h-1 flex-1 ${i < current ? 'bg-blueprint' : i === current ? 'bg-[#8fb4d4]' : 'bg-[#e6e4de]'}`} />)}</div>
+      <div className="mb-3 flex gap-1">{questions.map((_, i) => <div key={i} className={`h-1 flex-1 ${i < current ? 'bg-blueprint' : i === current ? 'bg-[#8fd0b8]' : 'bg-[#e6e4de]'}`} />)}</div>
 
       <div className="study-card p-5 md:p-8">
         <div className="label-mono text-muted">{mode === 'listening' ? 'Listening / 听力辨词' : mode === 'cn-en' ? '中文 → 英文' : mode === 'mixed' ? 'Mixed / 混合练习' : 'English → 中文'}</div>
@@ -909,7 +930,7 @@ function Quiz({ mode, pool }: { mode: PracticeMode; pool: Vocabulary[] }) {
         <div className="mt-6 grid gap-2 sm:grid-cols-2">
           {q.options.map((opt, i) => {
             const isAnswer = opt.en === q.word.en;
-            const state = checked ? (isAnswer ? 'border-[#4f7a4f] bg-[#f2f7f2] text-[#315c31]' : i === selected ? 'border-[#a35644] bg-[#fdf5f3] text-[#8b4031]' : 'border-line text-muted') : 'border-line bg-white hover:border-blueprint hover:bg-[#f6f9fb]';
+            const state = checked ? (isAnswer ? 'border-[#4f7a4f] bg-[#f2f7f2] text-[#315c31]' : i === selected ? 'border-[#a35644] bg-[#fdf5f3] text-[#8b4031]' : 'border-line text-muted') : 'border-line bg-white hover:border-blueprint hover:bg-[#F0F9F4]';
             return (
               <button key={opt.en} type="button" disabled={checked} onClick={() => checkAnswer(i)}
                 className={`flex min-h-[58px] items-center gap-3 border px-3.5 py-2 text-left text-sm transition ${state}`}>
@@ -1005,15 +1026,10 @@ export function Learning() {
             </div>
           </div>
 
-          <nav className="mt-2.5 flex items-center gap-0.5 overflow-x-auto" aria-label="学习方式">
-            <button type="button" onClick={() => setMode('cards')}
-              className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 px-3 text-[13px] font-semibold transition md:min-h-12 ${tab === 'cards' && !practice ? 'border-blueprint text-blueprint' : 'border-transparent text-muted hover:text-ink'}`}>
-              <Layers3 size={15} /> 单词卡片
-            </button>
-            <button type="button" onClick={() => setMode('dictation')}
-              className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 px-3 text-[13px] font-semibold transition md:min-h-12 ${tab === 'dictation' && !practice ? 'border-blueprint text-blueprint' : 'border-transparent text-muted hover:text-ink'}`}>
-              <PenLine size={15} /> 单词默写
-            </button>
+          <nav className="mt-2.5 flex items-center gap-0.5 overflow-x-auto" aria-label="学习入口">
+            <span className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 px-3 text-[13px] font-semibold md:min-h-12 ${!practice && !reviewMode ? 'border-blueprint text-blueprint' : 'border-transparent text-muted'}`}>
+              <Layers3 size={15} /> 单词学习
+            </span>
             <Link to="/dictionary"
               className="inline-flex min-h-11 shrink-0 items-center gap-1.5 border-b-2 border-transparent px-3 text-[13px] font-semibold text-muted transition hover:text-ink md:min-h-12">
               <BookOpen size={15} /> 词库检索
@@ -1071,6 +1087,7 @@ export function Learning() {
                 p.delete('category');
                 p.set('word', en);
               })}
+              onMode={setMode}
             />
 
             {setup && (

@@ -96,7 +96,7 @@ export function ReadingPage() {
       </div>
 
       {activeTerm && (
-        <div className="sticky top-[58px] z-30 border-b border-blueprint bg-[#eef4f9] px-5 py-3 lg:top-[72px]">
+        <div className="sticky top-[58px] z-30 border-b border-blueprint bg-[#EAF7EF] px-5 py-3 lg:top-[72px]">
           <div className="mx-auto flex max-w-[1000px] flex-wrap items-center gap-3">
             <span className="font-mono text-sm font-semibold text-blueprint">{activeTerm.term}</span>
             <span className="text-sm text-slateink">{activeTerm.gloss}</span>
