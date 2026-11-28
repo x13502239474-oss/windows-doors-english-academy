@@ -104,6 +104,7 @@ export function WordDetail() {
                 <div className="flex justify-between"><span className="text-muted">是否已学习</span><span className="font-semibold">{rec.seen ? '是' : '否'}</span></div>
                 <div className="flex justify-between"><span className="text-muted">掌握状态</span><span className={`font-semibold ${rec.mastered ? 'text-blueprint' : ''}`}>{rec.mastered ? '已掌握' : '未掌握'}</span></div>
                 <div className="flex justify-between"><span className="text-muted">答对 / 答错</span><span className="tabular font-semibold">{rec.correctCount} / {rec.wrongCount}</span></div>
+                <div className="flex justify-between"><span className="text-muted">默写对 / 错</span><span className="tabular font-semibold">{rec.dictationRight} / {rec.dictationWrong}</span></div>
                 <div className="flex justify-between"><span className="text-muted">复习间隔</span><span className="tabular font-semibold">{rec.interval ? `${rec.interval} 天` : '未安排'}</span></div>
                 <div className="flex justify-between"><span className="text-muted">下次复习</span><span className="tabular font-semibold">{rec.due || '未安排'}</span></div>
               </div>
@@ -121,8 +122,8 @@ export function WordDetail() {
             <div className="border border-line bg-white p-5">
               <div className="label-mono text-blueprint">Practice / 立即练习</div>
               <div className="mt-4 grid gap-2">
-                <Link to={`/learning?mode=en-cn&category=${word.category}`} className="btn-outline w-full justify-start">英汉测试</Link>
-                <Link to={`/learning?mode=spelling&category=${word.category}`} className="btn-outline w-full justify-start">拼写测试</Link>
+                <Link to={`/learning?mode=cards&word=${encodeURIComponent(word.en)}`} className="btn-outline w-full justify-start">在卡片中学习</Link>
+                <Link to={`/learning?mode=dictation&word=${encodeURIComponent(word.en)}`} className="btn-outline w-full justify-start">默写这个词</Link>
                 <Link to={`/learning?mode=listening&category=${word.category}`} className="btn-outline w-full justify-start">听力辨词</Link>
               </div>
             </div>

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { UserData, WordRecord } from '../types';
 
 const STORAGE_KEY = 'wdea.userdata.v1';
-const CURRENT_VERSION = 1;
+const CURRENT_VERSION = 2;
 
 export const emptyRecord = (): WordRecord => ({
   seen: false,
@@ -14,6 +14,9 @@ export const emptyRecord = (): WordRecord => ({
   due: '',
   interval: 0,
   lastReviewed: '',
+  dictationRight: 0,
+  dictationWrong: 0,
+  lastDictation: '',
 });
 
 export const emptyUserData = (): UserData => ({
@@ -24,6 +27,8 @@ export const emptyUserData = (): UserData => ({
   lastStudyDate: '',
   quizTotal: 0,
   quizCorrect: 0,
+  dictationTotal: 0,
+  dictationCorrect: 0,
   readingCompleted: [],
   businessCompleted: [],
   favoriteSentences: [],
@@ -53,6 +58,11 @@ export function daysBetween(a: string, b: string): number {
 
 const INTERVALS = [1, 3, 7, 14, 30, 60, 120];
 
+function nextInterval(current: number): number {
+  const i = INTERVALS.findIndex((v) => v > current);
+  return INTERVALS[i === -1 ? INTERVALS.length - 1 : i];
+}
+
 function normalizeRecord(input: unknown): WordRecord {
   const r = (input ?? {}) as Partial<WordRecord>;
   return {
@@ -64,6 +74,9 @@ function normalizeRecord(input: unknown): WordRecord {
     due: typeof r.due === 'string' ? r.due : '',
     interval: Math.max(0, Number(r.interval) || 0),
     lastReviewed: typeof r.lastReviewed === 'string' ? r.lastReviewed : '',
+    dictationRight: Math.max(0, Number(r.dictationRight) || 0),
+    dictationWrong: Math.max(0, Number(r.dictationWrong) || 0),
+    lastDictation: typeof r.lastDictation === 'string' ? r.lastDictation : '',
   };
 }
 
@@ -91,6 +104,8 @@ export function normalizeUserData(input: unknown): UserData {
     lastStudyDate: typeof raw.lastStudyDate === 'string' ? raw.lastStudyDate : '',
     quizTotal: Math.max(0, Number(raw.quizTotal) || 0),
     quizCorrect: Math.max(0, Number(raw.quizCorrect) || 0),
+    dictationTotal: Math.max(0, Number(raw.dictationTotal) || 0),
+    dictationCorrect: Math.max(0, Number(raw.dictationCorrect) || 0),
     readingCompleted: strArray(raw.readingCompleted),
     businessCompleted: strArray(raw.businessCompleted),
     favoriteSentences: strArray(raw.favoriteSentences),
@@ -112,6 +127,9 @@ function mergeUserData(current: UserData, incoming: UserData): UserData {
       due: !cur.due ? inc.due : !inc.due ? cur.due : cur.due < inc.due ? cur.due : inc.due,
       interval: Math.max(cur.interval, inc.interval),
       lastReviewed: cur.lastReviewed > inc.lastReviewed ? cur.lastReviewed : inc.lastReviewed,
+      dictationRight: Math.max(cur.dictationRight, inc.dictationRight),
+      dictationWrong: Math.max(cur.dictationWrong, inc.dictationWrong),
+      lastDictation: cur.lastDictation > inc.lastDictation ? cur.lastDictation : inc.lastDictation,
     };
   }
   const dailyStats = { ...current.dailyStats };
@@ -124,6 +142,8 @@ function mergeUserData(current: UserData, incoming: UserData): UserData {
     streak: Math.max(current.streak, incoming.streak),
     quizTotal: Math.max(current.quizTotal, incoming.quizTotal),
     quizCorrect: Math.max(current.quizCorrect, incoming.quizCorrect),
+    dictationTotal: Math.max(current.dictationTotal, incoming.dictationTotal),
+    dictationCorrect: Math.max(current.dictationCorrect, incoming.dictationCorrect),
     readingCompleted: uniq(current.readingCompleted, incoming.readingCompleted),
     businessCompleted: uniq(current.businessCompleted, incoming.businessCompleted),
     favoriteSentences: uniq(current.favoriteSentences, incoming.favoriteSentences),
@@ -139,6 +159,8 @@ interface StoreValue {
   setMastered: (word: string, value: boolean) => void;
   markReview: (word: string) => void;
   answer: (word: string, correct: boolean) => void;
+  /** Dictation result: schedules review, keeps manual mastery untouched. */
+  recordDictation: (word: string, correct: boolean) => void;
   toggleSentence: (id: string) => void;
   completeReading: (id: string) => void;
   completeBusiness: (id: string) => void;
@@ -217,11 +239,13 @@ export function UserStoreProvider({ children }: { children: ReactNode }) {
   const markReview = useCallback((word: string) => {
     setData((prev) => {
       const rec = prev.words[word] ?? emptyRecord();
+      // A manual "review this later" flag must not erase a manual mastery mark
+      // or count as a wrong answer.
       return {
         ...prev,
         words: {
           ...prev.words,
-          [word]: { ...rec, seen: true, mastered: false, wrongCount: rec.wrongCount + 1, interval: 1, due: todayKey(), lastReviewed: todayKey() },
+          [word]: { ...rec, seen: true, interval: 1, due: todayKey(), lastReviewed: todayKey() },
         },
       };
     });
@@ -235,8 +259,7 @@ export function UserStoreProvider({ children }: { children: ReactNode }) {
       if (correct) {
         const currentIdx = INTERVALS.findIndex((v) => v > rec.interval);
         const idx = currentIdx === -1 ? INTERVALS.length - 1 : currentIdx;
-        const correctCount = rec.correctCount + 1;
-        next = {
+        const correctCount = rec.correctCount + 1;        next = {
           ...rec,
           seen: true,
           correctCount,
@@ -262,6 +285,46 @@ export function UserStoreProvider({ children }: { children: ReactNode }) {
         words: { ...prev.words, [word]: next },
         quizTotal: prev.quizTotal + 1,
         quizCorrect: prev.quizCorrect + (correct ? 1 : 0),
+        dailyStats: { ...prev.dailyStats, [today]: (prev.dailyStats[today] ?? 0) + 1 },
+        streak,
+        lastStudyDate: today,
+      };
+    });
+  }, []);
+
+  const recordDictation = useCallback((word: string, correct: boolean) => {
+    setData((prev) => {
+      const today = todayKey();
+      const rec = prev.words[word] ?? emptyRecord();
+      const interval = correct ? nextInterval(rec.interval) : 1;
+      const next: WordRecord = correct
+        ? {
+          ...rec,
+          seen: true,
+          correctCount: rec.correctCount + 1,
+          dictationRight: rec.dictationRight + 1,
+          lastDictation: today,
+          interval,
+          due: addDays(today, interval),
+          lastReviewed: today,
+        }
+        // mastered is intentionally left as-is: only the learner promotes a word.
+        : {
+          ...rec,
+          seen: true,
+          wrongCount: rec.wrongCount + 1,
+          dictationWrong: rec.dictationWrong + 1,
+          lastDictation: today,
+          interval: 1,
+          due: today,
+          lastReviewed: today,
+        };
+      const streak = prev.lastStudyDate === today ? prev.streak : daysBetween(prev.lastStudyDate, today) === 1 ? prev.streak + 1 : 1;
+      return {
+        ...prev,
+        words: { ...prev.words, [word]: next },
+        dictationTotal: prev.dictationTotal + 1,
+        dictationCorrect: prev.dictationCorrect + (correct ? 1 : 0),
         dailyStats: { ...prev.dailyStats, [today]: (prev.dailyStats[today] ?? 0) + 1 },
         streak,
         lastStudyDate: today,
@@ -317,9 +380,9 @@ export function UserStoreProvider({ children }: { children: ReactNode }) {
   const reset = useCallback(() => setData(emptyUserData()), []);
 
   const value = useMemo<StoreValue>(() => ({
-    data, getRecord, recordStudy, toggleFavorite, setMastered, markReview, answer,
+    data, getRecord, recordStudy, toggleFavorite, setMastered, markReview, answer, recordDictation,
     toggleSentence, completeReading, completeBusiness, setVoiceURI, exportJSON, importJSON, reset,
-  }), [data, getRecord, recordStudy, toggleFavorite, setMastered, markReview, answer,
+  }), [data, getRecord, recordStudy, toggleFavorite, setMastered, markReview, answer, recordDictation,
     toggleSentence, completeReading, completeBusiness, setVoiceURI, exportJSON, importJSON, reset]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

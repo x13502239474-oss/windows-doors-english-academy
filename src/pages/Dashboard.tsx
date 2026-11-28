@@ -186,19 +186,19 @@ export function Dashboard() {
                 <Layers3 size={20} className="text-blueprint group-hover:text-white" />
               </div>
               <h3 className="mt-6 font-editorial text-3xl md:text-4xl">单词卡片</h3>
-              <p className="mt-3 max-w-sm text-xs leading-6 text-muted group-hover:text-[#c9d6df]">A—Z 顺序、随机抽取、搜索跳转。翻面看释义，听美式发音，标记掌握与待复习。</p>
+              <p className="mt-3 max-w-sm text-xs leading-6 text-muted group-hover:text-[#c9d6df]">A—Z 顺序、随机抽取、指定单词跳转。翻面看释义，听美式发音，标记掌握与待复习。</p>
               <div className="mt-8 flex items-center justify-between border-t border-line pt-4 text-[11px] font-semibold group-hover:border-white/20">
                 <span>{vocabulary.length} terms · 美式 IPA</span><ArrowUpRight size={16} />
               </div>
             </Link>
-            <Link to="/learning?mode=en-cn" className="group bg-paper p-5 transition hover:bg-[#fbf6ee] md:col-span-4 md:p-7">
+            <Link to="/learning?mode=dictation" className="group bg-paper p-5 transition hover:bg-[#fbf6ee] md:col-span-4 md:p-7">
               <div className="flex items-start justify-between gap-3">
-                <span className="label-mono text-ochre">02 / PRACTICE</span>
+                <span className="label-mono text-ochre">02 / DICTATION</span>
                 <BookOpen size={20} className="text-blueprint" />
               </div>
-              <h3 className="mt-6 font-editorial text-3xl">五种测试</h3>
-              <p className="mt-3 text-xs leading-6 text-muted">英汉、汉英、拼写、听力与混合测试。每次作答都会记录正确率与错题。</p>
-              <div className="mt-8 flex items-center justify-between border-t border-line pt-4 text-[11px] font-semibold"><span>真实判题 · 错题本</span><ArrowUpRight size={16} /></div>
+              <h3 className="mt-6 font-editorial text-3xl">单词默写</h3>
+              <p className="mt-3 text-xs leading-6 text-muted">看中文写英文，自动判定拼写并统计正确率。英汉、汉英、听力与混合测试收在「更多练习」中。</p>
+              <div className="mt-8 flex items-center justify-between border-t border-line pt-4 text-[11px] font-semibold"><span>真实判题 · 错词复习</span><ArrowUpRight size={16} /></div>
             </Link>
             <Link to="/learning?mode=review" className="group bg-ink p-5 text-[#f8f3e9] transition hover:bg-[#24332c] md:col-span-3 md:p-7">
               <div className="flex items-start justify-between gap-3">

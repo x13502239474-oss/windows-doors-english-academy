@@ -148,6 +148,10 @@ export interface WordRecord {
   /** Simplified spaced-repetition interval in days. */
   interval: number;
   lastReviewed: string;
+  /** Dictation-specific counters (Chinese prompt → typed English). */
+  dictationRight: number;
+  dictationWrong: number;
+  lastDictation: string;
 }
 
 export interface UserData {
@@ -158,6 +162,9 @@ export interface UserData {
   lastStudyDate: string;
   quizTotal: number;
   quizCorrect: number;
+  /** Cumulative dictation counters, kept separate from multiple-choice stats. */
+  dictationTotal: number;
+  dictationCorrect: number;
   readingCompleted: string[];
   businessCompleted: string[];
   favoriteSentences: string[];

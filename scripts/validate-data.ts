@@ -3,7 +3,7 @@ import { vocab1 } from '../src/data/vocab-1';
 import { vocab2 } from '../src/data/vocab-2';
 import { vocab3 } from '../src/data/vocab-3';
 import { vocab4 } from '../src/data/vocab-4';
-import { vocabulary, findWord } from '../src/data';
+import { vocabulary, findWord, compareHeadword } from '../src/data';
 import { CATEGORIES } from '../src/data/categories';
 import { knowledgeArticles } from '../src/data/knowledge';
 import { readingMaterials } from '../src/data/readings';
@@ -47,7 +47,7 @@ for (const s of businessScenarios) {
 
 console.log('VOCAB TOTAL:', vocabulary.length);
 console.log('MISSING US IPA:', missingUs);
-const sorted = vocabulary.every((w, i, arr) => i === 0 || arr[i - 1].en.localeCompare(w.en, 'en', { sensitivity: 'base' }) <= 0);
+const sorted = vocabulary.every((w, i, arr) => i === 0 || compareHeadword(arr[i - 1].en, w.en) <= 0);
 console.log('A-Z SORTED:', sorted);
 console.log('BY CATEGORY:', JSON.stringify(byCat));
 console.log('BY LEVEL:', JSON.stringify(byLevel));

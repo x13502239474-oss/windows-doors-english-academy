@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  AlertTriangle, ArrowUpRight, Check, Database, Download, Flame, RotateCcw,
+  AlertTriangle, ArrowUpRight, Check, Database, Download, Flame, PenLine, RotateCcw,
   Star, Trash2, Upload, Volume2, X,
 } from 'lucide-react';
 import { vocabulary, findWord } from '../data';
@@ -64,6 +64,7 @@ export function Progress() {
   const favorites = learned.filter((x) => x.rec.favorite);
   const totalWrong = Object.values(data.words).reduce((n, r) => n + r.wrongCount, 0);
   const accuracy = data.quizTotal ? Math.round((data.quizCorrect / data.quizTotal) * 100) : 0;
+  const dictationAccuracy = data.dictationTotal ? Math.round((data.dictationCorrect / data.dictationTotal) * 100) : 0;
   const today = todayKey();
 
   const download = () => {
@@ -109,10 +110,11 @@ export function Progress() {
           <StatCell value={due.length} label="待复习词汇" note="Due today" />
           <StatCell value={data.streak} label="连续学习天数" note="Day streak" />
         </div>
-        <div className="mt-6 grid grid-cols-2 gap-4 text-xs md:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-4 text-xs md:grid-cols-5">
           <div className="flex items-center gap-2"><Star size={15} className="text-ochre" /> 收藏词汇 {favorites.length}</div>
           <div className="flex items-center gap-2"><AlertTriangle size={15} className="text-[#a35644]" /> 累计答错 {totalWrong}</div>
           <div className="flex items-center gap-2"><Check size={15} className="text-blueprint" /> 测试正确率 {accuracy}%</div>
+          <div className="flex items-center gap-2"><PenLine size={15} className="text-blueprint" /> 默写正确率 {data.dictationTotal ? `${dictationAccuracy}%` : '—'}</div>
           <div className="flex items-center gap-2"><Flame size={15} className="text-ochre" /> 今日学习 {data.dailyStats[today] ?? 0}</div>
         </div>
       </div>

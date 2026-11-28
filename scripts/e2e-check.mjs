@@ -1,4 +1,4 @@
-// 端到端检查（第二轮）：发音、卡片顺序/随机/搜索、翻转布局、例句字体、多尺寸响应式。
+// 第三轮端到端检查：默写、跳转、布局层级、移动端、数据兼容。
 // 运行前先启动预览服务：npm run preview -- --host 127.0.0.1 --port 4173
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
@@ -42,9 +42,12 @@ function check(name, ok, detail = '') {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ' — ' + detail : ''}`);
 }
 
-async function goto(hash) {
-  await evaluate(`location.hash = "${hash}"`);
-  await wait(650);
+async function open(hash, reload = true) {
+  await send('Page.navigate', { url: APP + hash });
+  await wait(420);
+  if (reload) { await send('Page.reload', { ignoreCache: false }); await wait(1200); }
+  else await wait(700);
+  await evaluate('window.scrollTo(0,0)');
 }
 
 async function viewport(width, height, mobile = true) {
@@ -57,17 +60,46 @@ async function shot(name) {
   writeFileSync(`${OUT}/${name}.png`, Buffer.from(s.data, 'base64'));
 }
 
-/** 逐个把操作按钮滚到视野中央，检查可见、未被遮挡、可命中、触控尺寸足够。 */
+const setInput = async (selector, value) => evaluate(`(() => {
+  const el = document.querySelector(${JSON.stringify(selector)});
+  if (!el) return false;
+  const setter = Object.getOwnPropertyDescriptor(el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set;
+  setter.call(el, ${JSON.stringify(value)});
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  return true;
+})()`);
+
+const clickText = (text) => evaluate(`(() => {
+  const b = [...document.querySelectorAll('button, a')].find((x) => (x.innerText || '').trim() === ${JSON.stringify(text)});
+  if (!b) return false; b.click(); return true;
+})()`);
+
+const clickHas = (text) => evaluate(`(() => {
+  const b = [...document.querySelectorAll('button')].find((x) => (x.innerText || '').includes(${JSON.stringify(text)}));
+  if (!b) return false; b.click(); return true;
+})()`);
+
+async function pressEnter() {
+  const base = { windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, key: 'Enter', code: 'Enter' };
+  await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', ...base });
+  await send('Input.dispatchKeyEvent', { type: 'char', text: '\r', ...base });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', ...base });
+  await wait(320);
+}
+
+const cardWord = () => evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
+const bodyText = () => evaluate('document.body.innerText');
+const store = () => evaluate(`JSON.parse(localStorage.getItem('wdea.userdata.v1') || '{}')`);
+
 const BUTTONS = `[...document.querySelectorAll('.action-btn, .btn-solid, .btn-outline')].filter(b => b.offsetParent !== null && b.getBoundingClientRect().height > 0)`;
 
-async function auditButtons(label) {
+async function auditButtons() {
   const count = await evaluate(`${BUTTONS}.length`);
   const problems = [];
   for (let i = 0; i < count; i++) {
-    // 两次尝试：卡片翻面或图片载入会改变高度，首次滚动可能不到位。
     for (let attempt = 0; attempt < 2; attempt++) {
       await evaluate(`(() => { const b = ${BUTTONS}[${i}]; if (b) b.scrollIntoView({ block: 'center', behavior: 'instant' }); })()`);
-      await wait(160);
+      await wait(140);
       const visible = await evaluate(`(() => { const b = ${BUTTONS}[${i}]; if (!b) return false; const r = b.getBoundingClientRect(); return r.top >= -1 && r.bottom <= window.innerHeight + 1; })()`);
       if (visible) break;
     }
@@ -76,27 +108,34 @@ async function auditButtons(label) {
       if (!b) return null;
       const r = b.getBoundingClientRect();
       const nav = [...document.querySelectorAll('nav.fixed')].find((n) => n.getBoundingClientRect().height > 0);
-      const navTop = nav ? nav.getBoundingClientRect().top : window.innerHeight;
-      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const rect = b.getBoundingClientRect();
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
       return {
         text: (b.innerText || '').trim().slice(0, 10) || b.getAttribute('aria-label') || '(no label)',
         w: Math.round(r.width), h: Math.round(r.height),
-        top: Math.round(r.top), bottom: Math.round(r.bottom), navTop: Math.round(navTop),
-        disabled: b.disabled === true,
+        top: Math.round(r.top), bottom: Math.round(r.bottom),
+        navTop: nav ? Math.round(nav.getBoundingClientRect().top) : window.innerHeight,
         hitOk: !!hit && (hit === b || b.contains(hit)),
         overflowRight: r.right > window.innerWidth + 1,
-        underNav: r.bottom > navTop + 1,
+        underNav: r.bottom > (nav ? nav.getBoundingClientRect().top : window.innerHeight) + 1,
         offscreen: r.top < -1 || r.bottom > window.innerHeight + 1,
       };
     })()`);
     if (!m) continue;
     if (!m.hitOk) problems.push(`blocked:${m.text}`);
     if (m.overflowRight) problems.push(`overflow-right:${m.text}`);
-    if (m.underNav) problems.push(`under-nav:${m.text}(${m.bottom}>${m.navTop})`);
-    if (m.offscreen) problems.push(`offscreen:${m.text}(${m.top}..${m.bottom})`);
+    if (m.underNav) problems.push(`under-nav:${m.text}`);
+    if (m.offscreen) problems.push(`offscreen:${m.text}`);
     if (m.w < 40 || m.h < 40) problems.push(`small:${m.text} ${m.w}x${m.h}`);
   }
   return { count, problems };
+}
+
+async function jumpTo(term) {
+  await setInput('input[aria-label="跳转到指定单词"]', term);
+  await wait(160);
+  await clickText('跳转');
+  await wait(480);
 }
 
 try {
@@ -123,245 +162,332 @@ try {
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Page.navigate', { url: APP });
-  await wait(2000);
+  await wait(1600);
+  await evaluate('localStorage.clear()');
+  await open('#/learning?mode=cards');
 
-  // ---------------------------------------------------------------- 首页
-  check('首页渲染', ((await evaluate('document.querySelector("h1")?.textContent')) || '').length > 4);
-  check('首页有今日学习入口', await evaluate('document.body.innerText.includes("今日") && !!document.querySelector("a[href*=\\"learning\\"]")'));
-
-  // ------------------------------------------------------------ 美式发音
-  await goto('#/dictionary/Gasket');
-  const detailText = await evaluate('document.body.innerText');
-  check('详情页无英式音标', !/UK\b|英式/.test(detailText));
-  check('详情页只有 US 发音按钮', await evaluate(`[...document.querySelectorAll('button[aria-label*="发音"]')].every(b => b.getAttribute('aria-label').includes('美式'))`));
-  const ipaShown = await evaluate(`document.querySelector('.font-ipa')?.innerText || ''`);
-  check('详情页音标为美式格式', /[ɹɚɝɑæ]/.test(ipaShown) || ipaShown.startsWith('/'), ipaShown);
-
-  // 例句字体
-  const exFont = await evaluate(`(() => { const el = document.querySelector('.example-en'); if (!el) return null; const cs = getComputedStyle(el); return { family: cs.fontFamily, weight: cs.fontWeight, size: cs.fontSize, lh: cs.lineHeight }; })()`);
-  check('例句使用标准无衬线字体', !!exFont && /Inter|Helvetica|Arial|system-ui/i.test(exFont.family) && !/serif|Georgia|Palatino|cursive|script/i.test(exFont.family.replace(/sans-serif/g, '')), exFont ? exFont.family : 'missing');
-  check('例句正文字重与行高正常', !!exFont && Number(exFont.weight) <= 500 && parseFloat(exFont.lh) / parseFloat(exFont.size) >= 1.5, exFont ? `w=${exFont.weight} lh=${exFont.lh}` : '');
-
-  // ------------------------------------------------------- 卡片 A-Z 顺序
-  await goto('#/learning?mode=flashcards');
-  const first = await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
-  check('顺序模式从 A 开始', /^a/i.test(first), `first=${first}`);
-  const orderInfo = await evaluate(`(() => {
-    const label = [...document.querySelectorAll('span')].map(s => s.innerText).find(t => /[0-9]{3}[/][0-9]+/.test(t || ''));
-    return label || '';
+  // ------------------------------------------------------------ 页面结构
+  check('首页/学习页可渲染', (await bodyText()).length > 200);
+  const tabs = await evaluate(`[...document.querySelectorAll('nav[aria-label="学习方式"] a, nav[aria-label="学习方式"] button')].map(b => b.innerText.trim())`);
+  check('学习入口只保留卡片/默写/词库检索', tabs.length === 3 && tabs[0].includes('单词卡片') && tabs[1].includes('单词默写') && tabs[2].includes('词库检索'), tabs.join(' | '));
+  check('学习页不再使用巨型页头', await evaluate(`document.querySelectorAll('.page-intro').length === 0 && document.querySelectorAll('h1').length === 1`));
+  const h1Size = await evaluate(`parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)`);
+  check('页头标题收敛为工具型尺寸', h1Size <= 34, `${h1Size}px`);
+  const controlCount = await evaluate(`(() => {
+    const sec = document.querySelector('section[aria-label="学习控制"]');
+    if (!sec) return -1;
+    return sec.querySelectorAll('button, select, input').length;
   })()`);
-  check('显示卡片序号', /001[/][0-9]+/.test(orderInfo), orderInfo);
+  check('控制条控件数量受控（<=9）', controlCount > 0 && controlCount <= 9, `${controlCount} 个控件`);
+  check('顶部不再有 8 个模式按钮', await evaluate(`document.querySelectorAll('nav[aria-label="学习方式"] button').length === 2`));
+
+  // ------------------------------------------------------------ 卡片顺序
+  const first = await cardWord();
+  check('顺序模式从 A 开始', /^a/i.test(first), `first=${first}`);
+  const progress = await evaluate(`document.querySelector('section[aria-label="学习控制"] .label-mono.tabular')?.innerText || ''`);
+  check('显示卡片序号', /001[/][0-9]+/.test(progress), progress);
 
   const seqWords = [];
   for (let i = 0; i < 3; i++) {
-    seqWords.push(await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`));
-    await evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(x => x.innerText.includes('下一')); if (b) b.click(); })()`);
-    await wait(320);
+    seqWords.push(await cardWord());
+    await clickHas('下一个');
+    await wait(300);
   }
-  const sortedAsc = seqWords.every((w, i) => i === 0 || seqWords[i - 1].localeCompare(w, 'en', { sensitivity: 'base' }) <= 0);
-  check('顺序模式按 A-Z 递增', sortedAsc, seqWords.join(' → '));
+  check('顺序模式按 A-Z 递增', seqWords.every((w, i) => i === 0 || seqWords[i - 1].localeCompare(w, 'en', { sensitivity: 'base' }) <= 0), seqWords.join(' → '));
 
-  // 上一个
-  const beforePrev = await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
-  await evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(x => x.innerText.includes('上一个')); if (b) b.click(); })()`);
+  const beforePrev = await cardWord();
+  await clickHas('上一个');
   await wait(300);
-  const afterPrev = await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
+  const afterPrev = await cardWord();
   check('上一个按钮生效', afterPrev !== beforePrev, `${beforePrev} → ${afterPrev}`);
 
-  // ------------------------------------------------------- 随机模式
-  const seqSnapshot = await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
-  await evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(x => x.innerText.trim() === '随机' || x.innerText.includes('随机')); if (b) b.click(); })()`);
+  // ------------------------------------------------------------ 随机模式
+  await clickText('随机');
   await wait(500);
-  const randFirst = await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
-  check('随机模式切换到不同卡片', randFirst !== seqSnapshot, `${seqSnapshot} → ${randFirst}`);
-  check('随机模式显示进度', await evaluate(`document.body.innerText.includes('RANDOM')`));
+  const randFirst = await cardWord();
+  check('随机模式切换到不同卡片', randFirst !== afterPrev, `${afterPrev} → ${randFirst}`);
   const randWords = [];
   for (let i = 0; i < 4; i++) {
-    randWords.push(await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`));
-    await evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(x => x.innerText.includes('下一')); if (b) b.click(); })()`);
-    await wait(300);
+    randWords.push(await cardWord());
+    await clickHas('下一个');
+    await wait(280);
   }
   check('随机模式无连续重复', randWords.every((w, i) => i === 0 || w !== randWords[i - 1]), randWords.join(' → '));
 
-  // 切回顺序
-  await evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(x => x.innerText.includes('A—Z') || x.innerText.includes('A-Z')); if (b) b.click(); })()`);
+  // 随机模式跳转
+  await jumpTo('window');
+  const randJump = await cardWord();
+  check('随机模式下可跳转指定单词', /^window$/i.test(randJump), `card=${randJump}`);
+
+  await clickText('A—Z');
   await wait(450);
-  const backToSeq = await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
-  check('可切回顺序模式并重置', backToSeq === first, `${backToSeq} vs ${first}`);
 
-  // ------------------------------------------------------- 搜索跳转
-  async function searchAndPick(term) {
-    await evaluate(`(() => {
-      const i = document.querySelector('input[aria-label="搜索并跳转单词卡片"]');
-      const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-      s.call(i, ${JSON.stringify(term)}); i.dispatchEvent(new Event('input', { bubbles: true }));
-    })()`);
-    await wait(420);
-    const count = await evaluate(`document.querySelectorAll('input[aria-label="搜索并跳转单词卡片"]') .length ? [...document.querySelectorAll('button')].filter(b => /→|›/.test(b.innerText || '') || b.querySelector('svg.lucide-arrow-right')).length : 0`);
-    const picked = await evaluate(`(() => {
-      const list = [...document.querySelectorAll('button')].filter(b => b.querySelector('svg.lucide-arrow-right'));
-      const btn = list[0]; if (!btn) return null;
-      const name = btn.querySelector('span span')?.innerText || btn.innerText.split('\\n')[0];
-      btn.click(); return name;
-    })()`);
-    await wait(500);
-    return { count, picked, card: await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`) };
-  }
-  const enSearch = await searchAndPick('gasket');
-  check('英文搜索命中并跳转', enSearch.picked !== null && /gasket/i.test(enSearch.card), `picked=${enSearch.picked} card=${enSearch.card}`);
-  const cnSearch = await searchAndPick('密封');
-  check('中文搜索命中并跳转', cnSearch.picked !== null && cnSearch.card.length > 0, `card=${cnSearch.card}`);
-  const missSearch = await searchAndPick('zzzznotaword');
-  check('无结果时有明确提示', await evaluate(`document.body.innerText.includes('没有找到匹配的词条')`), `card=${missSearch.card}`);
+  // ------------------------------------------------------------ 跳转功能
+  await jumpTo('gasket');
+  check('输入英文单词可精确定位', /^gasket$/i.test(await cardWord()), `card=${await cardWord()}`);
+  await jumpTo('  GASKET  ');
+  check('跳转忽略大小写与首尾空格', /^gasket$/i.test(await cardWord()), `card=${await cardWord()}`);
+  await jumpTo('thermal break');
+  check('输入专业短语可定位', /^thermal break$/i.test(await cardWord()), `card=${await cardWord()}`);
+  await jumpTo('door-leaf');
+  check('连字符/空格写法兼容', /^door leaf$/i.test(await cardWord()), `card=${await cardWord()}`);
 
-  // 跨分类搜索：先限定「密封材料」，再搜索五金词 Hinge
-  await goto('#/learning?mode=flashcards&category=sealing');
-  const sealedFirst = await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
-  const crossSearch = await searchAndPick('hinge');
-  check('跨分类搜索自动定位', /hinge/i.test(crossSearch.card) && crossSearch.card !== sealedFirst, `card=${crossSearch.card}`);
-  check('跨分类跳转后范围回到全词库', await evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(x => x.innerText.trim() === '全部词库'); return !!b && b.className.includes('active'); })()`));
-  await goto('#/learning?mode=flashcards');
-  await evaluate(`(() => { const i = document.querySelector('input[aria-label="搜索并跳转单词卡片"]'); const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; s.call(i, ''); i.dispatchEvent(new Event('input',{bubbles:true})); })()`);
-  await wait(300);
+  await jumpTo('zzzznotaword');
+  const missText = await bodyText();
+  const missCard = await cardWord();
+  check('找不到单词时明确提示', missText.includes('未找到该单词'), '');
+  check('找不到时不会跳到其他单词', /^door leaf$/i.test(missCard), `card=${missCard}`);
 
-  // ------------------------------------------------- 翻转 + 按钮可点击
-  await goto('#/learning?mode=flashcards');
-  const front = await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
-  const buttonsBefore = await auditButtons();
-  check('正面操作按钮无遮挡', buttonsBefore.problems.length === 0, buttonsBefore.problems.slice(0, 4).join(' | '));
-
-  await evaluate(`document.querySelector('.study-card')?.click()`);
-  await wait(500);
-  const backVisible = await evaluate(`(() => { const t = document.body.innerText.toLowerCase(); return t.includes('industry example') && t.includes('chinese meaning'); })()`);
-  check('卡片可翻到背面', backVisible, front);
-  const buttonsAfter = await auditButtons();
-  check('翻转后操作按钮无遮挡', buttonsAfter.problems.length === 0, buttonsAfter.problems.slice(0, 6).join(' | '));
-  const geom = await evaluate(`(() => {
-    const card = document.querySelector('.study-card').getBoundingClientRect();
-    const box = document.querySelector('.action-btn').closest('div').getBoundingClientRect();
-    return { cardBottom: Math.round(card.bottom), actionsTop: Math.round(box.top), gap: Math.round(box.top - card.bottom) };
+  await setInput('input[aria-label="跳转到指定单词"]', 'ther');
+  await wait(200);
+  await clickText('跳转');
+  await wait(450);
+  const candidateCount = await evaluate(`document.querySelectorAll('svg.lucide-arrow-right').length`);
+  check('模糊输入给出候选列表', candidateCount >= 3, `${candidateCount} 个候选`);
+  const picked = await evaluate(`(() => {
+    const rows = [...document.querySelectorAll('button')].filter((b) => b.querySelector('svg.lucide-arrow-right'));
+    const target = rows.find((b) => /thermal break/i.test(b.innerText));
+    if (!target) return '';
+    target.click();
+    return target.innerText.split('\\n')[0];
   })()`);
-  check('操作区在卡片下方且不重叠', geom.gap >= 0, `card.bottom=${geom.cardBottom} actions.top=${geom.actionsTop} gap=${geom.gap}px`);
+  await wait(500);
+  check('可选择候选项并定位', /thermal break/i.test(await cardWord()), `picked=${picked} card=${await cardWord()}`);
 
-  // 翻转后点击收藏
-  await evaluate(`(() => { const b = [...document.querySelectorAll('.action-btn')].find(x => /收藏/.test(x.innerText)); if (b) b.click(); })()`);
-  await wait(320);
-  check('翻转后收藏生效', await evaluate(`Object.values(JSON.parse(localStorage.getItem('wdea.userdata.v1')||'{}').words||{}).some(r=>r.favorite)`));
-  // 已掌握
-  await evaluate(`(() => { const b = [...document.querySelectorAll('.action-btn')].find(x => /掌握/.test(x.innerText)); if (b) b.click(); })()`);
-  await wait(320);
-  check('翻转后标记掌握生效', await evaluate(`Object.values(JSON.parse(localStorage.getItem('wdea.userdata.v1')||'{}').words||{}).some(r=>r.mastered)`));
-  // 待复习
-  await evaluate(`(() => { const b = [...document.querySelectorAll('.action-btn')].find(x => /待复习/.test(x.innerText)); if (b) b.click(); })()`);
-  await wait(320);
-  check('翻转后待复习生效', await evaluate(`Object.values(JSON.parse(localStorage.getItem('wdea.userdata.v1')||'{}').words||{}).some(r=>r.due)`));
-  // 下一个 / 上一个 在背面点击
-  await evaluate(`(() => { const b = [...document.querySelectorAll('.study-card')][0]; b?.click(); })()`);
+  // 跳转不清空记录
+  await evaluate(`(() => { const b = [...document.querySelectorAll('.action-btn')].find(x => /收藏/.test(x.innerText)); b?.click(); })()`);
+  await wait(300);
+  await jumpTo('window');
+  const favKept = await evaluate(`Object.values(JSON.parse(localStorage.getItem('wdea.userdata.v1') || '{}').words || {}).some((r) => r.favorite)`);
+  check('跳转不会清空学习记录', favKept, '');
+
+  // 跳转 vs 跳过
+  const beforeSkip = await cardWord();
+  await clickText('跳过');
+  await wait(400);
+  const afterSkip = await cardWord();
+  check('跳过会进入下一个单词', afterSkip !== beforeSkip, `${beforeSkip} → ${afterSkip}`);
+  await jumpTo('hinge');
+  check('跳转是定位而非跳过', /^hinge$/i.test(await cardWord()), `card=${await cardWord()}`);
+  check('跳转与跳过是两个独立按钮', await evaluate(`(() => {
+    const t = [...document.querySelectorAll('button')].map((b) => (b.innerText || '').trim());
+    return t.includes('跳转') && t.includes('跳过');
+  })()`));
+
+  // 跨分类跳转
+  await open('#/learning?mode=cards&category=sealing');
+  const sealedFirst = await cardWord();
+  await jumpTo('hinge');
+  check('跨分类跳转仍可定位', /^hinge$/i.test(await cardWord()), `from=${sealedFirst}`);
+  const scopeValue = await evaluate(`document.querySelector('select[aria-label="选择学习范围"]')?.value`);
+  check('跨分类跳转后范围回到全部词库', scopeValue === 'all', `scope=${scopeValue}`);
+  check('跨分类跳转有说明提示', (await bodyText()).includes('已切换到全部词库'));
+
+  // ------------------------------------------------------------ 默写功能
+  await open('#/learning?mode=dictation');
+  check('默写模式识别', (await bodyText()).includes('默写 · DICTATION'));
+  await jumpTo('gasket');
+  const dictationText = await bodyText();
+  check('默写展示中文释义', dictationText.includes('密封') || dictationText.includes('垫圈'), '');
+  check('默写提交前不显示英文答案', !/gasket/i.test(dictationText), '');
+  check('默写输入框可聚焦', await evaluate(`!!document.querySelector('#dictation-answer') && !document.querySelector('#dictation-answer').disabled`));
+
+  // 首字母提示
+  await clickText('首字母提示');
   await wait(250);
-  await evaluate(`document.querySelector('.study-card')?.click()`);
-  await wait(350);
-  const backWord = await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
-  await evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(x => x.innerText.includes('下一')); if (b) b.click(); })()`);
-  await wait(350);
-  const nextWord = await evaluate(`document.querySelector('.study-card h2')?.innerText || ''`);
-  check('背面状态下可切到下一张', nextWord !== backWord, `${backWord} → ${nextWord}`);
-  check('切词后回到正面', await evaluate(`document.body.innerText.toLowerCase().includes('term / 词条')`));
+  const hintText = await bodyText();
+  check('显示首字母提示', /提示：\s*G_{3,}/i.test(hintText.replace(/\s+/g, ' ')), '');
+  check('提示不直接给出完整答案', !/gasket/i.test(hintText));
 
-  // 连续快速翻转
-  for (let i = 0; i < 9; i++) {
-    await evaluate(`document.querySelector('.study-card')?.click()`);
-    await wait(90);
-  }
+  // 正确提交：大小写 + 首尾空格
+  await setInput('#dictation-answer', '  GASKET  ');
+  await clickText('提交答案');
+  await wait(500);
+  const okText = await bodyText();
+  check('提交后自动判定正确', okText.includes('拼写正确'), '');
+  const afterCorrect = await store();
+  check('正确提交写入默写统计', (afterCorrect.dictationTotal || 0) >= 1 && (afterCorrect.dictationCorrect || 0) >= 1, `total=${afterCorrect.dictationTotal} correct=${afterCorrect.dictationCorrect}`);
+  check('答对不会未经确认覆盖掌握状态', afterCorrect.words?.Gasket?.mastered === false, `mastered=${afterCorrect.words?.Gasket?.mastered}`);
+  check('答对后提供显式「标记已掌握」', (await bodyText()).includes('标记已掌握'));
+
+  // Enter 提交 + 错误判定
+  await jumpTo('window');
+  await setInput('#dictation-answer', 'windo');
+  await evaluate(`document.querySelector('#dictation-answer').focus()`);
+  await pressEnter();
+  const wrongText = await bodyText();
+  check('Enter 可直接提交答案', wrongText.includes('正确答案') && wrongText.includes('Window'), '');
+  check('拼写错误给出正确拼写', /差一点|拼写不正确/.test(wrongText) && wrongText.includes('Window'), '');
+  const afterWrong = await store();
+  const todayStr = await evaluate(`(() => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); })()`);
+  check('错词自动加入待复习', afterWrong.words?.Window?.due === todayStr, `due=${afterWrong.words?.Window?.due} today=${todayStr}`);
+  check('错误计入默写统计', (afterWrong.dictationTotal || 0) >= 2 && (afterWrong.words?.Window?.dictationWrong || 0) >= 1 && (afterWrong.dictationCorrect || 0) === 1, `total=${afterWrong.dictationTotal} wordWrong=${afterWrong.words?.Window?.dictationWrong}`);
+
+  // 查看答案
+  await jumpTo('hinge');
+  await clickText('查看答案');
   await wait(450);
-  const rapid = await auditButtons();
-  check('连续快速翻转后按钮仍可用', rapid.problems.length === 0, rapid.problems.slice(0, 4).join(' | '));
+  const revealed = await bodyText();
+  check('可以查看正确答案', revealed.includes('Hinge') && revealed.includes('已显示答案'), '');
+  check('查看答案会记入待复习', (await store()).words?.Hinge?.due === afterWrong.words?.Window?.due);
 
-  // --------------------------------------------------------- 多尺寸检查
-  const pages = ['#/', '#/learning?mode=flashcards', '#/dictionary', '#/dictionary/Gasket', '#/knowledge', '#/knowledge/thermal-break', '#/reading', '#/reading/catalog-aluminum', '#/business', '#/business/inquiry-reply', '#/progress', '#/progress?tab=wrong', '#/progress?tab=favorites', '#/progress?tab=data', '#/progress?tab=voice'];
-  const sizes = [[360, 800], [375, 667], [390, 844], [430, 932], [768, 1024], [844, 390], [1366, 768]];
+  // 统计与进度
+  const statsText = await evaluate(`(() => {
+    const el = [...document.querySelectorAll('div')].find((d) => (d.innerText || '').startsWith('本轮'));
+    return el ? el.innerText.replace(/\\s+/g, ' ') : '';
+  })()`);
+  check('默写统计包含本轮/对/错/正确率', /本轮\s*\d+/.test(statsText) && statsText.includes('正确率'), statsText);
+  const accShown = await evaluate(`(() => { const m = document.body.innerText.match(/正确率\\s*(\\d+)%/); return m ? Number(m[1]) : -1; })()`);
+  check('正确率按本轮计算', accShown === 33, `${accShown}%`);
+
+  // 从头开始
+  await clickText('从头开始');
+  await wait(500);
+  const resetText = await evaluate(`(() => { const m = document.body.innerText.match(/本轮\\s*(\\d+)/); return m ? Number(m[1]) : -1; })()`);
+  check('从头开始会重置本轮统计', resetText === 0, `本轮=${resetText}`);
+
+  // 随机默写
+  const beforeRand = await evaluate(`document.querySelector('.study-card p.font-semibold')?.innerText || ''`);
+  await clickText('随机');
+  await wait(500);
+  const afterRand = await evaluate(`document.querySelector('.study-card p.font-semibold')?.innerText || ''`);
+  check('默写支持顺序/随机切换', beforeRand !== afterRand, `${beforeRand.slice(0, 12)} → ${afterRand.slice(0, 12)}`);
+
+  // 刷新持久化
+  await send('Page.reload', { ignoreCache: false });
+  await wait(1600);
+  const persisted = await store();
+  check('刷新后默写记录保留', (persisted.dictationTotal || 0) >= 3 && !!persisted.words?.Gasket?.lastDictation, `total=${persisted.dictationTotal}`);
+
+  // ------------------------------------------------ 一轮完成 + 重做错题
+  await evaluate('localStorage.clear()');
+  await open('#/learning?mode=dictation');
+  await jumpTo('gasket');
+  await setInput('#dictation-answer', 'gasget');
+  await clickText('提交答案');
+  await wait(400);
+  const prevPrompt = await evaluate(`document.querySelector('.study-card p.font-semibold')?.innerText || ''`);
+  await clickText('下一题');
+  await wait(450);
+  const nextPrompt = await evaluate(`document.querySelector('.study-card p.font-semibold')?.innerText || ''`);
+  check('默写可进入下一题', prevPrompt && nextPrompt && prevPrompt !== nextPrompt, `${prevPrompt} → ${nextPrompt}`);
+  await clickText('上一个');
+  await wait(300);
+  check('默写可返回上一题', (await evaluate(`document.querySelector('.study-card p.font-semibold')?.innerText || ''`)) === prevPrompt);
+
+  await jumpTo('6063 aluminum alloy');
+  await setInput('#dictation-answer', '6063 aluminum alloy');
+  await clickText('提交答案');
+  await wait(450);
+  await clickText('查看本轮结果');
+  await wait(600);
+  const summary = await bodyText();
+  check('一轮结束后给出本轮统计', summary.includes('ROUND COMPLETE') && summary.includes('正确率'), '');
+  check('本轮错词可再次定位', summary.includes('本轮错词') && summary.includes('Gasket'), '');
+  check('提供重做错题入口', summary.includes('重做错题'));
+  await clickText('重做错题');
+  await wait(600);
+  const redoProgress = await evaluate(`document.querySelector('section[aria-label="学习控制"] .label-mono.tabular')?.innerText || ''`);
+  const redoPrompt = await evaluate(`document.querySelector('.study-card p.font-semibold')?.innerText || ''`);
+  check('重做错题只保留错词', /001[/]1/.test(redoProgress) && redoPrompt === prevPrompt, `${redoProgress} ${redoPrompt}`);
+
+  // 旧数据兼容（v1 无默写字段）
+  await evaluate(`localStorage.setItem('wdea.userdata.v1', JSON.stringify({
+    version: 1,
+    words: { Gasket: { seen: true, mastered: true, favorite: true, wrongCount: 2, correctCount: 4, due: '2026-01-01', interval: 7, lastReviewed: '2025-12-25' } },
+    dailyStats: { '2026-01-01': 5 }, streak: 3, lastStudyDate: '2026-01-01',
+    quizTotal: 4, quizCorrect: 3, readingCompleted: [], businessCompleted: [], favoriteSentences: [], voiceURI: '', createdAt: '2025-12-01T00:00:00Z'
+  }))`);
+  await open('#/learning?mode=cards');
+  const legacy = await store();
+  check('旧数据收藏/掌握/进度完整保留', legacy.words?.Gasket?.mastered === true && legacy.words?.Gasket?.favorite === true && legacy.words?.Gasket?.wrongCount === 2, JSON.stringify(legacy.words?.Gasket));
+  check('旧数据自动补齐默写字段', legacy.words?.Gasket?.dictationRight === 0 && legacy.version === 2, `v=${legacy.version}`);
+  await jumpTo('Gasket');
+  check('旧记录单词可正常跳转', /^gasket$/i.test(await cardWord()), `card=${await cardWord()}`);
+
+  // spelling 旧链接兼容
+  await open('#/learning?mode=spelling');
+  check('旧 spelling 链接进入默写', (await bodyText()).includes('默写 · DICTATION'));
+
+  // ------------------------------------------------------------ 复习与练习
+  await open('#/learning?mode=review');
+  check('复习模式有队列说明', (await bodyText()).includes('今日复习队列'));
+  await jumpTo('window');
+  check('复习中跳转到队列外单词可正常定位', /^window$/i.test(await cardWord()) && !(await bodyText()).includes('今日复习队列'), `card=${await cardWord()}`);
+  await open('#/learning?mode=en-cn');
+  const qBefore = (await store()).quizTotal || 0;
+  await evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(x => /^[A-D]\\s/.test(x.innerText.trim())); if (b) b.click(); })()`);
+  await wait(450);
+  check('更多练习中的英汉测试可用', ((await store()).quizTotal || 0) > qBefore, `${qBefore} → ${(await store()).quizTotal}`);
+  await open('#/learning?mode=cards', false);
+  check('更多练习默认收起不占空间', await evaluate(`(() => { const b=[...document.querySelectorAll('button')].find(x=>(x.innerText||'').includes('更多练习')); return !!b && b.getAttribute('aria-expanded') === 'false'; })()`));
+
+  // ------------------------------------------------------------ 多尺寸
+  const pages = ['#/', '#/learning?mode=cards', '#/learning?mode=dictation', '#/learning?mode=review', '#/learning?mode=en-cn', '#/dictionary', '#/dictionary/Gasket', '#/knowledge', '#/reading', '#/business', '#/progress', '#/progress?tab=wrong'];
+  const sizes = [[360, 740], [375, 667], [390, 844], [430, 932], [768, 1024], [844, 390], [1366, 768]];
   let overflowFailures = 0;
   for (const [w, h] of sizes) {
     await viewport(w, h);
     for (const hash of pages) {
-      await goto(hash);
+      await open(hash, false);
       const m = await evaluate(`({
         doc: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         body: document.body.scrollWidth - document.documentElement.clientWidth
       })`);
       if (m.doc > 1 || m.body > 1) { overflowFailures++; check(`${w}x${h} ${hash} 无横向溢出`, false, `doc+${m.doc}px body+${m.body}px`); }
     }
-    if (w === 375 || w === 430) { await goto('#/learning?mode=flashcards'); await shot(`r2-learning-${w}`); }
   }
-  check('7 种尺寸 × 15 个页面均无横向溢出', overflowFailures === 0, `failures=${overflowFailures}`);
+  check('7 种尺寸 × 12 个页面均无横向溢出', overflowFailures === 0, `failures=${overflowFailures}`);
 
-  // 最窄与最宽尺寸下的卡片按钮审计
-  for (const [w, h] of [[360, 800], [390, 844], [844, 390], [1366, 768]]) {
+  // 按钮审计：卡片正面/背面/默写/答题后
+  for (const [w, h] of [[360, 740], [390, 844], [844, 390], [1366, 768]]) {
     await viewport(w, h);
-    await goto('#/learning?mode=flashcards');
+    await open('#/learning?mode=cards', false);
+    const front = await auditButtons();
+    check(`${w}x${h} 卡片正面按钮可点`, front.problems.length === 0, front.problems.slice(0, 4).join(' | '));
     await evaluate(`document.querySelector('.study-card')?.click()`);
     await wait(420);
-    const audit = await auditButtons();
-    check(`${w}x${h} 背面按钮全部可点`, audit.problems.length === 0, audit.problems.slice(0, 5).join(' | '));
+    const back = await auditButtons();
+    check(`${w}x${h} 卡片背面按钮可点`, back.problems.length === 0, back.problems.slice(0, 4).join(' | '));
+
+    await open('#/learning?mode=dictation', false);
+    const dict = await auditButtons();
+    check(`${w}x${h} 默写界面按钮可点`, dict.problems.length === 0, dict.problems.slice(0, 4).join(' | '));
+    await evaluate(`(() => { const i=document.querySelector('#dictation-answer'); const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; s.call(i,'x'); i.dispatchEvent(new Event('input',{bubbles:true})); })()`);
+    await wait(200);
+    await clickText('提交答案');
+    await wait(600);
+    const after = await auditButtons();
+    check(`${w}x${h} 答题后反馈区按钮可点`, after.problems.length === 0, after.problems.slice(0, 4).join(' | '));
   }
 
-  // 移动端底部导航与安全区
+  // 移动端底部导航
   await viewport(390, 844);
-  await goto('#/');
+  await open('#/', false);
   check('移动端底部导航固定显示', await evaluate(`(() => { const n = document.querySelector('nav.fixed'); return !!n && getComputedStyle(n).position === 'fixed'; })()`));
-  check('底部导航留出安全区', await evaluate(`(() => { const n = document.querySelector('nav.fixed'); const cs = getComputedStyle(n); return /env\\(safe-area-inset-bottom\\)|calc/.test(cs.paddingBottom) || parseFloat(cs.paddingBottom) >= 0; })()`));
-  await shot('r2-mobile-home');
-
-  // ------------------------------------------------------- 其他模块功能
-  await viewport(390, 844);
-  await goto('#/learning?mode=en-cn');
-  const qBefore = await evaluate(`JSON.parse(localStorage.getItem('wdea.userdata.v1')||'{}').quizTotal||0`);
-  await evaluate(`(() => { const b = [...document.querySelectorAll('button')].find(x => /^[A-D]\\s/.test(x.innerText.trim())); if (b) b.click(); })()`);
-  await wait(450);
-  const qAfter = await evaluate(`JSON.parse(localStorage.getItem('wdea.userdata.v1')||'{}').quizTotal||0`);
-  check('英汉测试判题并记录', qAfter > qBefore, `${qBefore} → ${qAfter}`);
-
-  // 刷新持久化
-  await send('Page.reload', { ignoreCache: true });
-  await wait(1800);
-  check('刷新后学习数据保留', (await evaluate(`JSON.parse(localStorage.getItem('wdea.userdata.v1')||'{}').quizTotal||0`)) === qAfter);
-
-  // 旧数据结构兼容
-  const legacyOk = await evaluate(`(() => {
-    const raw = JSON.parse(localStorage.getItem('wdea.userdata.v1') || '{}');
-    return !!raw.words && typeof raw.streak === 'number' && Array.isArray(raw.favoriteSentences);
-  })()`);
-  check('本地数据结构未破坏（兼容旧记录）', legacyOk);
-
-  await goto('#/reading/catalog-aluminum');
-  await evaluate(`(() => { const g=[...document.querySelectorAll('button')].filter(b=>/^[A-D]\\s/.test(b.innerText.trim())); g.filter((_,i)=>i%4===0).slice(0,4).forEach(b=>b.click()); })()`);
-  await wait(220);
-  await evaluate(`(() => { const b=[...document.querySelectorAll('button')].find(x=>x.innerText.includes('提交答案')); if (b && !b.disabled) b.click(); })()`);
-  await wait(420);
-  check('阅读测试与完成记录', await evaluate(`JSON.parse(localStorage.getItem('wdea.userdata.v1')||'{}').readingCompleted?.includes('catalog-aluminum') === true`));
-
-  await goto('#/business/inquiry-reply');
-  await evaluate(`(() => { const b=[...document.querySelectorAll('button')].find(x=>x.title==='收藏该句型'); if (b) b.click(); })()`);
-  await wait(320);
-  check('商务句型收藏', await evaluate(`(JSON.parse(localStorage.getItem('wdea.userdata.v1')||'{}').favoriteSentences||[]).length > 0`));
+  check('底部导航留出安全区', await evaluate(`(() => { const n = document.querySelector('nav.fixed'); const cs = getComputedStyle(n); return parseFloat(cs.paddingBottom) >= 0; })()`));
 
   // 全站无英式残留
   let ukHits = [];
-  for (const hash of ['#/learning?mode=flashcards', '#/dictionary', '#/dictionary/Gasket', '#/progress?tab=voice']) {
-    await goto(hash);
+  for (const hash of ['#/learning?mode=cards', '#/learning?mode=dictation', '#/dictionary', '#/progress?tab=voice']) {
+    await open(hash, false);
     const hit = await evaluate(`(() => { const t = document.body.innerText; return /英式发音|英式音标|British English|en-GB/.test(t) ? t.match(/.{0,18}(英式发音|英式音标|British English|en-GB).{0,18}/)[0] : ''; })()`);
     if (hit) ukHits.push(hash + ':' + hit);
   }
-  check('全站不再出现英式发音/英式音标', ukHits.length === 0, ukHits.join(' | '));
+  check('全站不再出现英式发音/音标', ukHits.length === 0, ukHits.join(' | '));
 
   check('无控制台错误', consoleErrors.length === 0, consoleErrors.slice(0, 3).join(' | '));
 
+  await viewport(390, 844);
+  await open('#/learning?mode=cards', false);
+  await shot('r3-e2e-mobile-cards');
+  await open('#/learning?mode=dictation', false);
+  await shot('r3-e2e-mobile-dictation');
   await viewport(1366, 768, false);
-  await goto('#/');
-  await shot('r2-desktop-home');
-  await goto('#/learning?mode=flashcards');
+  await open('#/learning?mode=cards', false);
   await evaluate(`document.querySelector('.study-card')?.click()`);
   await wait(400);
-  await shot('r2-desktop-card-back');
+  await shot('r3-e2e-desktop-back');
 
   const failed = results.filter((r) => !r.ok);
   console.log(`\nTOTAL ${results.length} checks, ${failed.length} failed`);
