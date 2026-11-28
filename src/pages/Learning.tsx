@@ -562,7 +562,7 @@ export function Learning() {
 
       <div className="mx-auto max-w-[1180px] px-4 py-5 sm:px-5 md:px-10 md:py-8">
         <div className="relative">
-          <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 pr-8">
+          <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 pr-8 md:flex-wrap md:overflow-visible md:pr-1">
             {MODES.map((m) => {
               const Icon = m.icon;
               return <button key={m.key} type="button" onClick={() => setMode(m.key)} className={`chip shrink-0 ${mode === m.key ? 'active' : ''}`}>
@@ -577,7 +577,7 @@ export function Learning() {
           <div className="mt-2 flex items-center gap-2 overflow-hidden">
             <span className="label-mono hidden shrink-0 text-blueprint sm:block">Scope</span>
             <div className="relative min-w-0 flex-1">
-              <div className="no-scrollbar flex gap-2 overflow-x-auto py-1 pr-8">
+              <div className="no-scrollbar flex gap-2 overflow-x-auto py-1 pr-8 md:flex-wrap md:overflow-visible md:pr-0">
                 <button type="button" className={`chip shrink-0 ${category === 'all' ? 'active' : ''}`} onClick={() => setCategoryFilter('all')}>全部词库</button>
                 {CATEGORIES.map((c) => <button key={c.key} type="button" className={`chip shrink-0 ${category === c.key ? 'active' : ''}`} onClick={() => setCategoryFilter(c.key)}>{c.cn}</button>)}
               </div>
