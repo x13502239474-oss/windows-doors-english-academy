@@ -8,6 +8,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { displayIpa, vocabulary } from '../data';import { CATEGORIES, CATEGORY_MAP, DIFFICULTY_LABEL } from '../data/categories';
 import { DifficultyBadge, EmptyState, SpeakButton } from '../components/ui';
+import { WordSearchJump } from '../components/WordSearchJump';
 import { todayKey, useUserStore } from '../store/UserStore';
 import { useSpeech } from '../hooks/useSpeech';
 import { buildHint, judgeAnswer, tight } from '../utils/answer';
@@ -704,7 +705,7 @@ function StudyStudio({ mode, pool, scope, order, focusWord, reviewMode, onOrder,
       </section>
 
       {/* ---------- study stage ---------- */}
-      <div className="mt-3">
+      <div id="study-stage" className="mt-3 scroll-mt-20">
         {completed ? (
           <RoundSummary
             mode={mode}
@@ -999,6 +1000,18 @@ export function Learning() {
     if (p.get('mode') === 'random') p.set('mode', 'cards');
   });
 
+  /** Full-text search hit → open that exact word as a flashcard, whatever the current mode/scope. */
+  const jumpToWord = (word: Vocabulary) => {
+    update((p) => {
+      p.set('mode', 'cards');
+      p.delete('category');
+      p.set('word', word.en);
+    });
+    window.setTimeout(() => {
+      document.getElementById('study-stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 160);
+  };
+
   const pool = useMemo(() => {
     if (reviewMode) return reviewPool;
     if (mode === 'mixed') return vocabulary;
@@ -1039,6 +1052,14 @@ export function Learning() {
       </header>
 
       <div className="mx-auto max-w-[1020px] px-4 py-3 sm:px-6 md:px-8 md:py-5">
+        {/* Full-text search → jump to a word's study card. Works in every mode. */}
+        <div className="mb-3 border border-line bg-paper p-2.5">
+          <WordSearchJump onPick={jumpToWord} />
+          <p className="mt-1.5 px-0.5 text-[10px] leading-5 text-muted">
+            支持英文词头、中文释义、英文解释与行业例句；点选结果或按 Enter，直接跳到该词的学习卡片。
+          </p>
+        </div>
+
         {reviewMode && (
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border border-blueprint/25 bg-blueprintlight px-3 py-2">
             <span className="flex items-center gap-2 text-[11.5px] font-semibold text-blueprint">
